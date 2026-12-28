@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8D7D2"/>
+      <stop offset="65%" stop-color="#B8B7B1"/>
+      <stop offset="100%" stop-color="#8A8983"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.042"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <rect width="900" height="1200" fill="url(#wall)"/>
+    <!-- Window light shaft -->
+    <polygon points="900,80 560,0 120,1200 760,1200" fill="url(#beam)"/>
+    <!-- Stone table plane -->
+    <polygon points="0,810 900,790 900,1200 0,1200" fill="#A6A59F"/>
+    <rect x="0" y="790" width="900" height="18" fill="#8C8B85"/>
+
+    <!-- Minimalist wooden rehal stand shadow -->
+    <ellipse cx="450" cy="968" rx="230" ry="26" fill="#2A2A28" opacity="0.24"/>
+
+    <!-- Minimalist wooden rehal X-stand -->
+    <polygon points="295,805 450,875 380,965 255,950" fill="#3D3C38"/>
+    <polygon points="605,805 450,875 520,965 645,950" fill="#282725"/>
+
+    <!-- Open Mushaf (clean editorial silhouette) -->
+    <path d="M450,835 C375,805 295,795 235,815 L258,742 C318,722 390,735 450,766 Z" fill="#F2F1EC"/>
+    <path d="M450,835 C525,805 605,795 665,815 L642,742 C582,722 510,735 450,766 Z" fill="#E6E5E0"/>
+    <!-- Page depth spine -->
+    <path d="M450,766 L450,835" stroke="#9B9A93" stroke-width="3"/>
+    <!-- Subtle ruled lines representing verses -->
+    <g stroke="#595957" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round">
+      <line x1="285" y1="756" x2="418" y2="778"/>
+      <line x1="280" y1="772" x2="416" y2="794"/>
+      <line x1="274" y1="788" x2="412" y2="810"/>
+      <line x1="482" y1="778" x2="615" y2="756"/>
+      <line x1="484" y1="794" x2="620" y2="772"/>
+      <line x1="488" y1="810" x2="626" y2="788"/>
+    </g>
+
+    <!-- Quiet architectural vertical line -->
+    <line x1="150" y1="0" x2="150" y2="790" stroke="#121212" stroke-opacity="0.08" stroke-width="2"/>
+  </g>
+</svg>

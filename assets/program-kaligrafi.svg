@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#DDDCD7"/>
+      <stop offset="100%" stop-color="#A8A7A1"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.045"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <rect width="900" height="1200" fill="url(#bg)"/>
+
+    <!-- Shadow of window frame -->
+    <polygon points="0,0 520,0 320,1200 0,1200" fill="#2A2A28" opacity="0.1"/>
+
+    <!-- Textured art paper sheet -->
+    <g transform="rotate(-5 450 640)">
+      <rect x="200" y="250" width="520" height="700" fill="#20201E" opacity="0.16" transform="translate(14 18)"/>
+      <rect x="200" y="250" width="520" height="700" fill="#F2F1EC"/>
+      <!-- Graceful abstract calligraphy stroke -->
+      <path
+        d="M300,520 C355,440 430,455 460,525 C490,595 570,565 620,470"
+        fill="none"
+        stroke="#1C1C1B"
+        stroke-width="18"
+        stroke-linecap="round"
+        opacity="0.86"
+      />
+      <path
+        d="M315,635 C380,670 485,680 595,620"
+        fill="none"
+        stroke="#1C1C1B"
+        stroke-width="10"
+        stroke-linecap="round"
+        opacity="0.72"
+      />
+      <circle cx="485" cy="430" r="10" fill="#1C1C1B" opacity="0.8"/>
+      <circle cx="516" cy="422" r="8" fill="#1C1C1B" opacity="0.68"/>
+      <path d="M360,745 Q460,720 560,748" fill="none" stroke="#1C1C1B" stroke-width="4" opacity="0.35"/>
+    </g>
+
+    <!-- Minimalist glass ink bottle (upper left) -->
+    <ellipse cx="222" cy="884" rx="54" ry="14" fill="#121212" opacity="0.22"/>
+    <rect x="172" y="790" width="96" height="90" rx="14" fill="#262624"/>
+    <rect x="184" y="802" width="18" height="66" rx="6" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="196" y="758" width="48" height="34" rx="6" fill="#3D3D3A"/>
+    <rect x="190" y="742" width="60" height="20" rx="5" fill="#181817"/>
+
+    <!-- Reed pen (qalam) laid diagonally -->
+    <g transform="rotate(-34 520 790)">
+      <rect x="240" y="786" width="540" height="20" rx="10" fill="#121212" opacity="0.18" transform="translate(8 14)"/>
+      <path d="M240,786 L720,786 L776,796 L720,806 L240,806 A10,10 0 0,1 240,786 Z" fill="#2C2B28"/>
+      <path d="M720,786 L776,796 L720,806 Z" fill="#141413"/>
+      <line x1="742" y1="796" x2="776" y2="796" stroke="#EAEAE8" stroke-width="1.5" opacity="0.6"/>
+    </g>
+  </g>
+</svg>

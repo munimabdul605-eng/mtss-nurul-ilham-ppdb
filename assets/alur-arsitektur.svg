@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5E4DF"/>
+      <stop offset="55%" stop-color="#B9B8B2"/>
+      <stop offset="100%" stop-color="#4A4A46"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8C7C1"/>
+      <stop offset="100%" stop-color="#30302E"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.045"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <rect width="900" height="1200" fill="url(#bg)"/>
+    <polygon points="0,840 900,840 900,1200 0,1200" fill="url(#floor)"/>
+
+    <!-- Repeating perspective arches corridor -->
+    <path d="M0,0 L900,0 L900,1200 L790,1200 L790,460 A340,340 0 0,0 110,460 L110,1200 L0,1200 Z" fill="#2A2A28"/>
+    <path d="M110,0 L790,0 L790,1200 L710,1200 L710,500 A260,260 0 0,0 190,500 L190,1200 L110,1200 Z" fill="#50504C"/>
+    <path d="M190,0 L710,0 L710,1200 L640,1200 L640,545 A190,190 0 0,0 260,545 L260,1200 L190,1200 Z" fill="#7D7C76"/>
+    <path d="M260,0 L640,0 L640,1200 L580,1200 L580,585 A130,130 0 0,0 320,585 L320,1200 L260,1200 Z" fill="#AAA9A2"/>
+    <path d="M320,0 L580,0 L580,1200 L530,1200 L530,625 A80,80 0 0,0 370,625 L370,1200 L320,1200 Z" fill="#CECDC7"/>
+
+    <!-- Light opening at vanishing point -->
+    <path d="M370,840 L370,625 A80,80 0 0,1 530,625 L530,840 Z" fill="#F2F1EC"/>
+
+    <!-- Diagonal morning sunlight shadows across stone floor -->
+    <polygon points="530,840 900,980 900,1110 380,910" fill="#F5F5F4" opacity="0.28"/>
+    <polygon points="370,840 160,1200 320,1200 470,840" fill="#FFFFFF" opacity="0.22"/>
+    <polygon points="0,980 280,1200 120,1200 0,1090" fill="#FFFFFF" opacity="0.16"/>
+
+    <!-- Hairline floor grid -->
+    <g stroke="#121212" stroke-opacity="0.16" stroke-width="1">
+      <line x1="450" y1="840" x2="100" y2="1200"/>
+      <line x1="450" y1="840" x2="450" y2="1200"/>
+      <line x1="450" y1="840" x2="800" y2="1200"/>
+      <line x1="160" y1="920" x2="740" y2="920"/>
+      <line x1="80" y1="1040" x2="820" y2="1040"/>
+    </g>
+  </g>
+</svg>

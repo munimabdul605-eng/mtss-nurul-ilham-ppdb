@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTSS Nurul Ilham — PPDB 2026/2027 | Yayasan Bakti Bintang Raya</title>
+  <meta
+    name="description"
+    content="Landing Page & Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 MTSS Nurul Ilham (NPSN 70009196, Akreditasi B), di bawah naungan Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung."
+  />
+
+  <!-- Zero-FOUC Theme & Progressive Motion Bootstrap -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mtss-theme');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+
+      var reduced =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        document.documentElement.classList.add('motion');
+      }
+    })();
+  </script>
+
+  <!-- Font: Single Family (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Architectural Styles & Dual Mode Tokens -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Top 2px Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+
+  <!-- 1. Sticky Single-Line Header -->
+  <header class="site-header sticky top-0 z-50 theme-surface">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 h-[76px] flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#beranda" class="flex items-center gap-3 shrink-0 group" aria-label="Beranda MTSS Nurul Ilham">
+        <div class="w-10 h-10 rounded-xl hairline-all flex items-center justify-center overflow-hidden shrink-0 theme-surface" style="background-color: var(--surface);">
+          <img
+            data-logo-img
+            src="assets/logo.png"
+            alt="Logo MTSS Nurul Ilham"
+            class="w-full h-full object-contain p-1"
+          />
+          <svg
+            data-logo-fallback
+            viewBox="0 0 32 32"
+            fill="none"
+            class="w-6 h-6 hidden"
+            aria-hidden="true"
+            style="color: var(--ink);"
+          >
+            <path d="M16 4L27 11V24L16 28L5 24V11L16 4Z" stroke="currentColor" stroke-width="1.8" />
+            <path d="M16 9V28M16 14L22 10.5M16 14L10 10.5" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-[15px] font-bold tracking-[-0.02em] whitespace-nowrap" style="color: var(--ink);">
+            MTSS Nurul Ilham
+          </div>
+          <div class="text-[12px] whitespace-nowrap" style="color: var(--ink-muted);">
+            Yayasan Bakti Bintang Raya
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-6 xl:gap-7">
+        <a href="#tentang" class="text-[14px] font-medium whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Tentang</a>
+        <a href="#program" class="text-[14px] font-medium whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Program</a>
+        <a href="#alur" class="text-[14px] font-medium whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Alur PPDB</a>
+        <a href="#ppdb" data-open-form-tab class="text-[14px] font-medium whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Daftar Online</a>
+        <a href="#faq" class="text-[14px] font-medium whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">FAQ</a>
+        <a href="#kontak" class="text-[14px] font-medium whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Kontak</a>
+
+        <!-- Dual Mode Toggle -->
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex items-center gap-2 h-9 px-3.5 rounded-full hairline-all text-[13px] font-medium whitespace-nowrap cursor-pointer transition-opacity hover:opacity-75"
+          style="background-color: var(--surface); color: var(--ink);"
+          aria-pressed="false"
+          aria-label="Aktifkan mode gelap"
+        >
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4 hidden" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span data-theme-label>Gelap</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex lg:hidden items-center gap-2">
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full hairline-all cursor-pointer"
+          style="background-color: var(--surface); color: var(--ink);"
+          aria-pressed="false"
+          aria-label="Aktifkan mode gelap"
+        >
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4 hidden" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full hairline-all cursor-pointer"
+          style="background-color: var(--surface); color: var(--ink);"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-5 h-5" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobileDrawerBackdrop"
+    class="fixed inset-0 z-[60] opacity-0 pointer-events-none transition-opacity duration-300"
+    style="background-color: var(--modal-backdrop);"
+    aria-hidden="true"
+  ></div>
+  <aside
+    id="mobileDrawer"
+    class="mobile-drawer fixed top-0 right-0 bottom-0 z-[70] w-[min(320px,86vw)] p-6 flex flex-col justify-between theme-surface"
+    style="background-color: var(--surface); border-left: 1px solid var(--border);"
+    aria-label="Menu seluler"
+    aria-hidden="true"
+  >
+    <div>
+      <div class="flex items-center justify-between pb-5 hairline-b">
+        <span class="text-[15px] font-bold tracking-[-0.02em]" style="color: var(--ink);">Navigasi</span>
+        <button
+          type="button"
+          id="mobileDrawerClose"
+          class="w-9 h-9 rounded-full hairline-all inline-flex items-center justify-center cursor-pointer"
+          style="color: var(--ink);"
+          aria-label="Tutup menu navigasi"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-4 h-4" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mt-4 flex flex-col">
+        <a href="#tentang" class="py-3.5 text-[16px] font-medium hairline-b" style="color: var(--ink);">Tentang</a>
+        <a href="#program" class="py-3.5 text-[16px] font-medium hairline-b" style="color: var(--ink);">Program</a>
+        <a href="#alur" class="py-3.5 text-[16px] font-medium hairline-b" style="color: var(--ink);">Alur PPDB</a>
+        <a href="#ppdb" data-open-form-tab class="py-3.5 text-[16px] font-medium hairline-b" style="color: var(--ink);">Daftar Online</a>
+        <a href="#faq" class="py-3.5 text-[16px] font-medium hairline-b" style="color: var(--ink);">FAQ</a>
+        <a href="#kontak" class="py-3.5 text-[16px] font-medium" style="color: var(--ink);">Kontak</a>
+      </nav>
+    </div>
+
+    <div class="pt-5 hairline-t">
+      <a
+        href="#ppdb"
+        data-open-form-tab
+        class="w-full h-11 rounded-full inline-flex items-center justify-center text-sm font-semibold"
+        style="background-color: var(--ink); color: var(--ink-inverse);"
+      >
+        Mulai Pendaftaran
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 2. Hero Banner Rounded Full-Width -->
+    <section id="beranda" class="pt-5 sm:pt-7 pb-14 sm:pb-20">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="relative rounded-[28px] overflow-hidden min-h-[520px] sm:min-h-[600px] lg:min-h-[660px] flex items-end md:items-center hairline-all">
+          <img
+            id="heroImage"
+            src="assets/hero-madrasah.svg"
+            alt="Lingkungan dan arsitektur gedung MTSS Nurul Ilham Cikancung"
+            class="hero-image absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
+
+          <div
+            id="heroContent"
+            class="relative z-10 w-full px-7 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-20 max-w-[760px]"
+          >
+            <h1 class="text-white font-semibold tracking-[-0.035em] leading-[1.03] text-[38px] sm:text-[54px] lg:text-[66px]">
+              <span id="heroLine1" class="block">MTSS Nurul Ilham</span>
+              <span id="heroLine2" class="block">PPDB 2026/2027</span>
+            </h1>
+
+            <p id="heroSummary" class="text-white/85 text-[16px] sm:text-[18px] leading-relaxed mt-5 max-w-[46ch]">
+              Terakreditasi B di bawah naungan Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung.
+            </p>
+
+            <div class="mt-8">
+              <a
+                href="#ppdb"
+                data-open-form-tab
+                class="inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full bg-white text-[#121212] text-[15px] font-semibold transition-transform duration-300 hover:scale-[1.03]"
+              >
+                Mulai Pendaftaran
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tentang Kami & Grid Statistik 2x2 -->
+    <section id="tentang" class="py-14 sm:py-20 lg:py-24">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Left: Profile -->
+          <div class="lg:col-span-6">
+            <h2 id="aboutTitle" class="text-[32px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08]" style="color: var(--ink);">
+              Tentang Kami
+            </h2>
+            <p
+              id="aboutParagraph"
+              class="mt-6 text-[18px] sm:text-[21px] leading-[1.58] tracking-[-0.015em] max-w-[54ch]"
+              style="color: var(--ink);"
+            ></p>
+          </div>
+
+          <!-- Right: 2x2 KPI Grid -->
+          <div id="statsGrid" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Strip Identitas Monokrom (Infinite Horizontal Marquee) -->
+    <section aria-label="Identitas dan kegiatan unggulan" class="py-7 sm:py-8 hairline-t hairline-b theme-surface" style="background-color: var(--surface);">
+      <div id="identityMarqueeViewport" class="marquee-viewport">
+        <div id="identityMarqueeTrack" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- 5. Katalog Program & Ekstrakurikuler (Asimetris + Carousel) -->
+    <section id="program" class="py-16 sm:py-24 lg:py-28">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+          <!-- Left 25% (3 cols) -->
+          <div class="lg:col-span-3 flex flex-col justify-between">
+            <div>
+              <h2 class="text-[30px] sm:text-[36px] font-semibold tracking-[-0.03em] leading-[1.1]" style="color: var(--ink);">
+                Program &amp; Ekstrakurikuler
+              </h2>
+              <p class="mt-4 text-[15px] leading-relaxed" style="color: var(--ink-muted);">
+                Pembinaan minat, bakat, dan karakter islami peserta didik melalui empat kegiatan aktif madrasah.
+              </p>
+            </div>
+            <p id="programCounter" class="mt-8 text-sm tabular-nums hidden lg:block" style="color: var(--ink-muted);">
+              01–03 / 04
+            </p>
+          </div>
+
+          <!-- Right 75% (9 cols) -->
+          <div class="lg:col-span-9 min-w-0">
+            <div class="program-carousel-viewport">
+              <div id="programTrack" class="program-carousel-track"></div>
+            </div>
+
+            <!-- Round Navigation Buttons Bottom-Right -->
+            <div class="mt-8 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                id="programPrev"
+                class="w-12 h-12 rounded-full inline-flex items-center justify-center bg-white text-[#121212] border border-[#121212]/25 cursor-pointer transition-all hover:border-[#121212]"
+                aria-label="Program sebelumnya"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="w-5 h-5" aria-hidden="true">
+                  <path d="M15 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="programNext"
+                class="w-12 h-12 rounded-full inline-flex items-center justify-center bg-[#121212] text-white border border-white/20 cursor-pointer transition-opacity hover:opacity-85"
+                aria-label="Program berikutnya"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="w-5 h-5" aria-hidden="true">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Alur Pendaftaran PPDB (2 Columns + Sticky Ripple Slab + Vertical Rail) -->
+    <section id="alur" class="py-16 sm:py-24 lg:py-28 hairline-t">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <!-- Left Sticky Visual with Ripple Slab & Floating Circular WA Button -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <h2 class="text-[32px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08]" style="color: var(--ink);">
+              Alur Pendaftaran
+            </h2>
+            <p class="mt-3 text-[15px] leading-relaxed max-w-[44ch]" style="color: var(--ink-muted);">
+              Lima tahapan sederhana dari konsultasi awal hingga daftar ulang peserta didik baru tahun ajaran 2026/2027.
+            </p>
+
+            <div class="ripple-slab mt-8 aspect-[3/4] max-h-[560px] w-full hairline-all">
+              <div class="ripple-slab-media absolute inset-0">
+                <img
+                  id="stepsImage"
+                  src="assets/alur-arsitektur.svg"
+                  alt="Lorong arsitektural minimalis dengan pencahayaan pagi"
+                  loading="lazy"
+                  class="mono-photo w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- 4 Concentric Radiating SVG Rings from top-right WA circle -->
+              <svg class="ripple-rings" viewBox="0 0 400 533" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle class="ripple-ring" cx="352" cy="64" r="56" fill="none" style="stroke: var(--ripple-stroke);" stroke-width="1.4" />
+                <circle class="ripple-ring" cx="352" cy="64" r="102" fill="none" style="stroke: var(--ripple-stroke);" stroke-width="1.2" />
+                <circle class="ripple-ring" cx="352" cy="64" r="154" fill="none" style="stroke: var(--ripple-stroke);" stroke-width="1.0" />
+                <circle class="ripple-ring" cx="352" cy="64" r="212" fill="none" style="stroke: var(--ripple-stroke);" stroke-width="0.9" />
+              </svg>
+
+              <!-- Floating Circular Gray WA CTA -->
+              <a
+                id="floatingWaBtn"
+                href="https://wa.me/6285860069318"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-floating-circle"
+                aria-label="Konsultasi Gratis via WhatsApp Panitia PPDB"
+              >
+                <span class="text-[12px] font-semibold leading-tight tracking-[-0.01em]">
+                  Konsultasi Gratis via WA
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 5 Steps with Vertical Fill Rail -->
+          <div class="lg:col-span-7 lg:pt-16">
+            <div id="stepsList" class="steps-list">
+              <div class="steps-rail" aria-hidden="true">
+                <span id="stepsFill" class="steps-fill"></span>
+              </div>
+              <div id="stepsItems"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Pusat Informasi & Formulir PPDB Interaktif (Segmented Tabs) -->
+    <section id="ppdb" class="py-16 sm:py-24 lg:py-28 hairline-t">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
+          <div>
+            <h2 class="text-[32px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08]" style="color: var(--ink);">
+              Pusat Informasi &amp; PPDB
+            </h2>
+            <p class="mt-3 text-[15px] leading-relaxed max-w-[54ch]" style="color: var(--ink-muted);">
+              Pantau jadwal, cek kelengkapan berkas, atau kirimkan formulir pendaftaran awal langsung melalui WhatsApp panitia.
+            </p>
+          </div>
+
+          <!-- Segmented Control -->
+          <div
+            role="tablist"
+            aria-label="Tab informasi dan pendaftaran PPDB"
+            class="inline-flex max-w-full p-1 rounded-full hairline-all self-start md:self-auto theme-surface"
+            style="background-color: var(--surface-muted);"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab-target="jadwal"
+              class="tab-btn h-10 px-3.5 sm:px-5 rounded-full text-[12.5px] sm:text-[14px] font-medium whitespace-nowrap cursor-pointer transition-colors"
+            >
+              Jadwal &amp; Berkas
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab-target="formulir"
+              class="tab-btn h-10 px-3.5 sm:px-5 rounded-full text-[12.5px] sm:text-[14px] font-medium whitespace-nowrap cursor-pointer transition-colors"
+            >
+              Formulir PPDB
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab-target="daftar"
+              class="tab-btn h-10 px-3.5 sm:px-5 rounded-full text-[12.5px] sm:text-[14px] font-medium whitespace-nowrap cursor-pointer transition-colors"
+            >
+              Daftar via WA
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Jadwal & Berkas -->
+        <div data-tab-panel="jadwal" role="tabpanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          <!-- Schedule Panel -->
+          <div class="lg:col-span-7 rounded-[24px] p-6 sm:p-9 hairline-all theme-surface" style="background-color: var(--surface);">
+            <div class="flex items-baseline justify-between gap-4 pb-5 hairline-b">
+              <h3 class="text-xl font-semibold tracking-[-0.02em]" style="color: var(--ink);">
+                Jadwal PPDB 2026/2027
+              </h3>
+              <span class="text-sm tabular-nums" style="color: var(--ink-muted);">TA 2026/2027</span>
+            </div>
+            <div id="scheduleList" class="mt-1"></div>
+            <div class="mt-6 pt-5 hairline-t flex flex-wrap items-center justify-between gap-4">
+              <p class="text-sm" style="color: var(--ink-muted);">
+                Tanggal definitif gelombang dapat dikonfirmasi langsung ke sekretariat.
+              </p>
+              <button
+                type="button"
+                data-open-form-tab
+                class="h-10 px-5 rounded-full text-sm font-medium cursor-pointer transition-opacity hover:opacity-85"
+                style="background-color: var(--ink); color: var(--ink-inverse);"
+              >
+                Lanjut Daftar Online
+              </button>
+            </div>
+          </div>
+
+          <!-- Checklist Panel -->
+          <div class="lg:col-span-5 rounded-[24px] p-6 sm:p-9 hairline-all theme-surface" style="background-color: var(--surface);">
+            <div class="flex items-baseline justify-between gap-4 pb-4">
+              <h3 class="text-xl font-semibold tracking-[-0.02em]" style="color: var(--ink);">
+                Checklist Berkas
+              </h3>
+              <span id="docCounterText" class="text-sm font-medium tabular-nums" style="color: var(--ink);">
+                0 / 6 berkas siap
+              </span>
+            </div>
+            <div class="w-full h-[3px] rounded-full overflow-hidden mb-3" style="background-color: var(--surface-muted);">
+              <div id="docCounterBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--ink);"></div>
+            </div>
+            <div id="docsChecklist"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Embedded Google Form PPDB -->
+        <div data-tab-panel="formulir" role="tabpanel">
+          <div class="rounded-[24px] p-5 sm:p-8 lg:p-10 hairline-all theme-surface" style="background-color: var(--surface);">
+            <!-- Editorial Toolbar Header -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 hairline-b">
+              <div>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.025em]" style="color: var(--ink);">
+                    Formulir Resmi PPDB 2026/2027
+                  </h3>
+                  <span class="text-sm tabular-nums" style="color: var(--ink-muted);">Google Forms</span>
+                </div>
+                <p id="gformDocsNote" class="text-sm mt-1.5" style="color: var(--ink-muted);">
+                  Isi data calon peserta didik di bawah ini. Jika formulir kurang nyaman digulir di layar kecil, buka langsung di tab baru.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  id="gformFilterToggle"
+                  aria-pressed="true"
+                  class="h-10 px-4 rounded-full text-[13px] font-medium hairline-all cursor-pointer transition-opacity hover:opacity-75 whitespace-nowrap"
+                  style="background-color: var(--surface-muted); color: var(--ink);"
+                >
+                  Tema Web: Aktif
+                </button>
+                <a
+                  id="gformExternalLink"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSdbWrGxie1-FGJvImtFOF1qz7ozn32VHx4qp7okwRPO1SanNg/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="h-10 px-5 rounded-full inline-flex items-center justify-center gap-2 text-[13px] font-semibold transition-opacity hover:opacity-85 whitespace-nowrap"
+                  style="background-color: var(--ink); color: var(--ink-inverse);"
+                >
+                  Buka di Tab Baru
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Harmonized Iframe Container -->
+            <div id="gformShell" class="gform-shell mt-6" data-theme-filter="on" data-lenis-prevent>
+              <div id="gformLoading" class="gform-loading" role="status" aria-live="polite">
+                <span class="gform-spinner" aria-hidden="true"></span>
+                <span class="text-sm">Memuat formulir pendaftaran...</span>
+              </div>
+              <iframe
+                id="ppdbGoogleForm"
+                title="Formulir Pendaftaran PPDB MTSS Nurul Ilham 2026/2027"
+                src="https://docs.google.com/forms/d/e/1FAIpQLSdbWrGxie1-FGJvImtFOF1qz7ozn32VHx4qp7okwRPO1SanNg/viewform?embedded=true"
+                class="gform-iframe"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              >Memuat formulir...</iframe>
+            </div>
+
+            <!-- Subtle Footer Bar -->
+            <div class="mt-6 pt-5 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-sm" style="color: var(--ink-muted);">
+                Setelah mengirim Google Form, Anda dapat mengirim konfirmasi cepat kepada panitia PPDB (085860069318).
+              </p>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  id="gformConfirmWaBtn"
+                  href="https://wa.me/6285860069318"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="h-10 px-5 rounded-full inline-flex items-center justify-center text-[13px] font-medium hairline-all transition-opacity hover:opacity-75 whitespace-nowrap"
+                  style="background-color: var(--surface); color: var(--ink);"
+                >
+                  Konfirmasi via WA
+                </a>
+                <button
+                  type="button"
+                  data-switch-tab="jadwal"
+                  class="h-10 px-4 rounded-full text-[13px] font-medium hairline-all cursor-pointer transition-opacity hover:opacity-75 whitespace-nowrap"
+                  style="background-color: var(--surface-muted); color: var(--ink);"
+                >
+                  Cek Syarat Berkas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Formulir Daftar Online ke WhatsApp -->
+        <div data-tab-panel="daftar" role="tabpanel" class="hidden">
+          <div class="rounded-[24px] p-6 sm:p-10 hairline-all theme-surface" style="background-color: var(--surface);">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              <div class="lg:col-span-4">
+                <h3 class="text-2xl font-semibold tracking-[-0.025em] leading-tight" style="color: var(--ink);">
+                  Formulir Pendaftaran Online
+                </h3>
+                <p class="mt-3 text-[15px] leading-relaxed" style="color: var(--ink-muted);">
+                  Isi data calon peserta didik secara lengkap. Setelah dikirim, pratinjau pesan terstruktur akan muncul sebelum Anda mengirimkannya ke WhatsApp panitia.
+                </p>
+                <div class="mt-6 pt-5 hairline-t">
+                  <p class="text-sm font-medium" style="color: var(--ink);">Integrasi Checklist Berkas</p>
+                  <p id="formDocsSummary" class="text-sm leading-relaxed mt-1.5" style="color: var(--ink-muted);">
+                    Belum ada berkas yang dicentang di tab Jadwal &amp; Berkas.
+                  </p>
+                </div>
+              </div>
+
+              <form id="ppdbForm" novalidate class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="sm:col-span-1">
+                  <label for="inputNama" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    Nama Lengkap Calon Siswa <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="inputNama"
+                    type="text"
+                    required
+                    placeholder="Contoh: Ahmad Fauzan"
+                    class="form-field"
+                  />
+                  <p data-error-for="inputNama" class="hidden field-error text-[13px] mt-1.5"></p>
+                </div>
+
+                <div class="sm:col-span-1">
+                  <label for="inputAsal" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    Asal Sekolah (SD/MI) <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="inputAsal"
+                    type="text"
+                    required
+                    placeholder="Contoh: SDN Mandalasari 01"
+                    class="form-field"
+                  />
+                  <p data-error-for="inputAsal" class="hidden field-error text-[13px] mt-1.5"></p>
+                </div>
+
+                <div class="sm:col-span-1">
+                  <label for="inputNisn" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    NISN <span class="font-normal" style="color: var(--ink-muted);">(opsional)</span>
+                  </label>
+                  <input
+                    id="inputNisn"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="10 digit angka"
+                    class="form-field tabular-nums"
+                  />
+                  <p data-error-for="inputNisn" class="hidden field-error text-[13px] mt-1.5"></p>
+                </div>
+
+                <div class="sm:col-span-1">
+                  <label for="inputMinat" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    Minat Ekstrakurikuler <span aria-hidden="true">*</span>
+                  </label>
+                  <select id="inputMinat" required class="form-field cursor-pointer"></select>
+                  <p data-error-for="inputMinat" class="hidden field-error text-[13px] mt-1.5"></p>
+                </div>
+
+                <div class="sm:col-span-1">
+                  <label for="inputOrtu" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    Nama Orang Tua / Wali <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="inputOrtu"
+                    type="text"
+                    required
+                    placeholder="Nama lengkap orang tua/wali"
+                    class="form-field"
+                  />
+                  <p data-error-for="inputOrtu" class="hidden field-error text-[13px] mt-1.5"></p>
+                </div>
+
+                <div class="sm:col-span-1">
+                  <label for="inputWa" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    No. WhatsApp Aktif <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="inputWa"
+                    type="tel"
+                    inputmode="tel"
+                    required
+                    placeholder="08xxxxxxxxxx"
+                    class="form-field tabular-nums"
+                  />
+                  <p data-error-for="inputWa" class="hidden field-error text-[13px] mt-1.5"></p>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="inputCatatan" class="block text-sm font-medium mb-2" style="color: var(--ink);">
+                    Catatan <span class="font-normal" style="color: var(--ink-muted);">(opsional)</span>
+                  </label>
+                  <textarea
+                    id="inputCatatan"
+                    rows="3"
+                    placeholder="Contoh: ingin menanyakan jadwal daftar ulang atau keringanan biaya"
+                    class="form-field resize-y"
+                  ></textarea>
+                </div>
+
+                <div class="sm:col-span-2 pt-2 flex flex-wrap items-center justify-between gap-4">
+                  <p class="text-sm tabular-nums" style="color: var(--ink-muted);">
+                    Tujuan WA Panitia: 085860069318
+                  </p>
+                  <button
+                    type="submit"
+                    class="h-12 px-7 rounded-full text-[15px] font-semibold cursor-pointer transition-opacity hover:opacity-85"
+                    style="background-color: var(--ink); color: var(--ink-inverse);"
+                  >
+                    Pratinjau &amp; Kirim ke WA
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Fasilitas, Prestasi & FAQ -->
+    <section id="faq" class="py-16 sm:py-24 lg:py-28 hairline-t">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <!-- Fasilitas & Prestasi Structured Slots -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 pb-16 sm:pb-20 hairline-b">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 pb-4 hairline-b">
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-[-0.025em]" style="color: var(--ink);">
+                Fasilitas Utama
+              </h2>
+              <span class="text-sm" style="color: var(--ink-muted);">Data Terstruktur</span>
+            </div>
+            <div id="facilitiesList"></div>
+          </div>
+
+          <div>
+            <div class="flex items-baseline justify-between gap-4 pb-4 hairline-b">
+              <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-[-0.025em]" style="color: var(--ink);">
+                Prestasi Terbaru
+              </h2>
+              <span class="text-sm" style="color: var(--ink-muted);">Pembaruan Sekolah</span>
+            </div>
+            <div id="achievementsList"></div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-16 sm:pt-20">
+          <div class="lg:col-span-4">
+            <h2 class="text-[32px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08]" style="color: var(--ink);">
+              FAQ
+            </h2>
+            <p class="mt-3 text-[15px] leading-relaxed max-w-[38ch]" style="color: var(--ink-muted);">
+              Pertanyaan yang sering diajukan calon peserta didik dan orang tua/wali seputar PPDB MTSS Nurul Ilham.
+            </p>
+          </div>
+
+          <div id="faqList" class="lg:col-span-8 hairline-t"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Kontak & Lokasi -->
+    <section id="kontak" class="py-16 sm:py-24 lg:py-28 hairline-t overflow-x-clip">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5">
+            <h2 class="text-[32px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08]" style="color: var(--ink);">
+              Kontak &amp; Lokasi
+            </h2>
+            <p class="mt-4 text-[15px] leading-relaxed max-w-[44ch]" style="color: var(--ink-muted);">
+              Kunjungi sekretariat PPDB atau hubungi panitia langsung melalui WhatsApp selama jam layanan berlangsung.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                id="contactWaBtn"
+                href="https://wa.me/6285860069318"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="h-11 px-6 rounded-full inline-flex items-center justify-center text-[14px] font-semibold transition-opacity hover:opacity-85"
+                style="background-color: var(--ink); color: var(--ink-inverse);"
+              >
+                Hubungi WhatsApp
+              </a>
+              <a
+                id="contactMapsBtn"
+                href="https://www.google.com/maps/search/?api=1&query=MTSS+Nurul+Ilham+Cikancung+Kabupaten+Bandung"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="h-11 px-6 rounded-full inline-flex items-center justify-center text-[14px] font-medium hairline-all transition-opacity hover:opacity-75"
+                style="background-color: var(--surface); color: var(--ink);"
+              >
+                Buka Google Maps
+              </a>
+              <button
+                type="button"
+                id="copyAddressBtn"
+                class="h-11 px-6 rounded-full inline-flex items-center justify-center text-[14px] font-medium hairline-all cursor-pointer transition-opacity hover:opacity-75"
+                style="background-color: var(--surface-muted); color: var(--ink);"
+              >
+                Salin Alamat
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact Details Card (Diagonal Scroll Entrance) -->
+          <div class="lg:col-span-7 contact-diagonal">
+            <div class="rounded-[24px] p-6 sm:p-10 hairline-all theme-surface" style="background-color: var(--surface);">
+              <div class="py-4 hairline-b grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-4 text-sm" style="color: var(--ink-muted);">Alamat</span>
+                <p id="contactAddress" class="sm:col-span-8 text-[15px] leading-relaxed font-medium" style="color: var(--ink);"></p>
+              </div>
+              <div class="py-4 hairline-b grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-4 text-sm" style="color: var(--ink-muted);">Panitia PPDB</span>
+                <p class="sm:col-span-8 text-[15px] font-medium" style="color: var(--ink);">
+                  <span id="contactCommittee"></span> — <span id="contactPhone" class="tabular-nums"></span>
+                </p>
+              </div>
+              <div class="py-4 hairline-b grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-4 text-sm" style="color: var(--ink-muted);">Jam Layanan Sekretariat</span>
+                <p id="contactHours" class="sm:col-span-8 text-[15px] font-medium tabular-nums" style="color: var(--ink);"></p>
+              </div>
+              <div class="pt-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                <span class="sm:col-span-4 text-sm" style="color: var(--ink-muted);">Media Sosial</span>
+                <div class="sm:col-span-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium">
+                  <span id="contactSocial" style="color: var(--ink);"></span>
+                  <a
+                    id="socialInstagram"
+                    href="https://www.instagram.com/nurulilhamgallery/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline underline-offset-4 transition-opacity hover:opacity-65"
+                    style="color: var(--ink);"
+                  >
+                    Instagram
+                  </a>
+                  <a
+                    id="socialYoutube"
+                    href="https://www.youtube.com/@nurulilhamgallery"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline underline-offset-4 transition-opacity hover:opacity-65"
+                    style="color: var(--ink);"
+                  >
+                    YouTube
+                  </a>
+                </div>
+              </div>
+
+              <!-- Optional Google Maps Embed Slot (auto-shown if mapsEmbedUrl filled in js/data.js) -->
+              <div id="mapsEmbedContainer" class="hidden mt-7 rounded-[20px] overflow-hidden hairline-all"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Oversized Scrubbed Wordmark -->
+  <footer class="pt-12 pb-6 hairline-t theme-surface overflow-hidden" style="background-color: var(--surface);">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm pb-10" style="color: var(--ink-muted);">
+        <p>&copy; <span id="footerYear" class="tabular-nums">2026</span> MTSS Nurul Ilham · Yayasan Bakti Bintang Raya</p>
+        <p class="tabular-nums">NPSN 70009196 · Cikancung, Kab. Bandung</p>
+      </div>
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <div id="footerWordmark" class="footer-wordmark text-center">NURUL ILHAM</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Preview Modal -->
+  <div
+    id="waModal"
+    class="modal-overlay fixed inset-0 z-[85] flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="waModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog w-full max-w-[600px] rounded-[24px] p-6 sm:p-8 hairline-all theme-surface" style="background-color: var(--surface);">
+      <div class="flex items-start justify-between gap-4 pb-4 hairline-b">
+        <div>
+          <h3 id="waModalTitle" class="text-xl font-semibold tracking-[-0.02em]" style="color: var(--ink);">
+            Pratinjau Pesan WhatsApp
+          </h3>
+          <p class="text-sm mt-1 tabular-nums" style="color: var(--ink-muted);">
+            Tujuan: Panitia PPDB (085860069318)
+          </p>
+        </div>
+        <button
+          type="button"
+          data-close-modal
+          class="w-9 h-9 rounded-full hairline-all inline-flex items-center justify-center cursor-pointer shrink-0"
+          style="color: var(--ink);"
+          aria-label="Tutup pratinjau pesan"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-4 h-4" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <pre
+        id="waPreviewText"
+        class="mt-5 p-4 rounded-[16px] hairline-all text-[13.5px] leading-relaxed whitespace-pre-wrap break-words font-sans max-h-[320px] overflow-y-auto"
+        style="background-color: var(--bg); color: var(--ink);"
+      ></pre>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="button"
+          id="waModalCopy"
+          class="h-11 px-5 rounded-full text-sm font-medium hairline-all cursor-pointer transition-opacity hover:opacity-75"
+          style="background-color: var(--surface-muted); color: var(--ink);"
+        >
+          Salin Pesan
+        </button>
+        <a
+          id="waModalSend"
+          href="https://wa.me/6285860069318"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-11 px-6 rounded-full inline-flex items-center justify-center gap-2 text-sm font-semibold transition-opacity hover:opacity-85"
+          style="background-color: var(--ink); color: var(--ink-inverse);"
+        >
+          Kirim via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="toast px-5 py-3 rounded-full text-sm font-medium shadow-lg"
+    style="background-color: var(--ink); color: var(--ink-inverse);"
+  ></div>
+
+  <!-- Motion Libraries (Exact Requested Versions) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+
+  <!-- App Data, Motion & Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

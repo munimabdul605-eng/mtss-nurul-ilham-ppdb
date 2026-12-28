@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2A2A28"/>
+      <stop offset="48%" stop-color="#6B6B66"/>
+      <stop offset="100%" stop-color="#D4D3CE"/>
+    </linearGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#DCDCD7"/>
+      <stop offset="100%" stop-color="#B5B4AE"/>
+    </linearGradient>
+    <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A4A47"/>
+      <stop offset="100%" stop-color="#242422"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A8983"/>
+      <stop offset="100%" stop-color="#1E1E1C"/>
+    </linearGradient>
+    <linearGradient id="sunShaft" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.045"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <!-- Background atmospheric gradient -->
+    <rect width="1600" height="900" fill="url(#sky)"/>
+
+    <!-- Courtyard ground plane -->
+    <polygon points="0,680 1600,640 1600,900 0,900" fill="url(#floor)"/>
+
+    <!-- Subtle perspective paving lines -->
+    <g stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1">
+      <line x1="780" y1="660" x2="220" y2="900"/>
+      <line x1="940" y1="656" x2="620" y2="900"/>
+      <line x1="1120" y1="652" x2="1060" y2="900"/>
+      <line x1="1300" y1="647" x2="1480" y2="900"/>
+      <line x1="0" y1="735" x2="1600" y2="715"/>
+      <line x1="0" y1="812" x2="1600" y2="798"/>
+    </g>
+
+    <!-- Distant rear wing -->
+    <rect x="640" y="210" width="960" height="450" fill="#595955"/>
+    <rect x="640" y="196" width="960" height="18" fill="#3D3D3A"/>
+
+    <!-- Main minimalist concrete facade (positioned right for hero text legibility) -->
+    <rect x="780" y="140" width="820" height="515" fill="url(#wallLight)"/>
+    <rect x="740" y="140" width="42" height="520" fill="url(#wallShade)"/>
+    <rect x="720" y="116" width="880" height="26" fill="#2E2E2B"/>
+
+    <!-- Upper colonnade strip -->
+    <g fill="#2C2C29">
+      <rect x="850" y="200" width="120" height="130" rx="60" ry="60"/>
+      <rect x="1020" y="200" width="120" height="130" rx="60" ry="60"/>
+      <rect x="1190" y="200" width="120" height="130" rx="60" ry="60"/>
+      <rect x="1360" y="200" width="120" height="130" rx="60" ry="60"/>
+    </g>
+    <!-- Interior warm gray depth behind upper arches -->
+    <g fill="#454541">
+      <rect x="874" y="220" width="96" height="110" rx="48" ry="48"/>
+      <rect x="1044" y="220" width="96" height="110" rx="48" ry="48"/>
+      <rect x="1214" y="220" width="96" height="110" rx="48" ry="48"/>
+      <rect x="1384" y="220" width="96" height="110" rx="48" ry="48"/>
+    </g>
+
+    <!-- Mid-level architectural cornice line -->
+    <rect x="780" y="365" width="820" height="14" fill="#9E9D97"/>
+    <rect x="780" y="379" width="820" height="18" fill="#464642" opacity="0.28"/>
+
+    <!-- Ground-level monumental arches -->
+    <g fill="#232321">
+      <path d="M845,655 L845,492 A65,65 0 0,1 975,492 L975,655 Z"/>
+      <path d="M1015,655 L1015,492 A65,65 0 0,1 1145,492 L1145,655 Z"/>
+      <path d="M1185,655 L1185,492 A65,65 0 0,1 1315,492 L1315,655 Z"/>
+      <path d="M1355,655 L1355,492 A65,65 0 0,1 1485,492 L1485,655 Z"/>
+    </g>
+    <!-- Soft inner arch reveal -->
+    <g fill="#3E3E3B">
+      <path d="M870,655 L870,494 A52,52 0 0,1 975,494 L975,655 Z"/>
+      <path d="M1040,655 L1040,494 A52,52 0 0,1 1145,494 L1145,655 Z"/>
+      <path d="M1210,655 L1210,494 A52,52 0 0,1 1315,494 L1315,655 Z"/>
+      <path d="M1380,655 L1380,494 A52,52 0 0,1 1485,494 L1485,655 Z"/>
+    </g>
+
+    <!-- Diagonal morning sunlight beam -->
+    <polygon points="1600,0 1120,0 640,900 1320,900" fill="url(#sunShaft)"/>
+
+    <!-- Left architectural shadow column for crisp white headline contrast -->
+    <rect x="0" y="0" width="660" height="900" fill="#181817" opacity="0.56"/>
+    <rect x="520" y="0" width="22" height="680" fill="#1E1E1C" opacity="0.45"/>
+    <polygon points="520,660 760,650 320,900 0,900" fill="#121212" opacity="0.34"/>
+  </g>
+</svg>

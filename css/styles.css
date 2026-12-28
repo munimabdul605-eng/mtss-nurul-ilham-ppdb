@@ -1,0 +1,660 @@
+/* ==========================================================================
+   MTSS NURUL ILHAM — Swiss Architectural Editorial Minimalism
+   Dual Mode (Light / Dark), Hairline Grid, Motion-Ready System
+   ========================================================================== */
+
+:root {
+  --bg: #f5f5f4;
+  --surface: #ffffff;
+  --surface-muted: #eaeae8;
+  --ink: #121212;
+  --ink-muted: #595957;
+  --border: #dcdcd9;
+  --ink-inverse: #ffffff;
+  --header-bg: rgba(245, 245, 244, 0.88);
+  --modal-backdrop: rgba(18, 18, 18, 0.56);
+  --ripple-stroke: rgba(255, 255, 255, 0.58);
+  --hero-scrim-start: rgba(12, 12, 12, 0.82);
+  --hero-scrim-mid: rgba(12, 12, 12, 0.48);
+  --hero-scrim-end: rgba(12, 12, 12, 0.14);
+  --focus-ring: #121212;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #0e0e0d;
+  --surface: #171715;
+  --surface-muted: #222220;
+  --ink: #f5f5f4;
+  --ink-muted: #a9a9a5;
+  --border: #2c2c29;
+  --ink-inverse: #121212;
+  --header-bg: rgba(14, 14, 13, 0.88);
+  --modal-backdrop: rgba(0, 0, 0, 0.74);
+  --ripple-stroke: rgba(245, 245, 244, 0.42);
+  --hero-scrim-start: rgba(8, 8, 8, 0.88);
+  --hero-scrim-mid: rgba(8, 8, 8, 0.56);
+  --hero-scrim-end: rgba(8, 8, 8, 0.2);
+  --focus-ring: #f5f5f4;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+/* Smooth theme transition on key surface containers */
+.theme-surface {
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Top 2px scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 80;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Sticky single-line header */
+.site-header {
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Keep hero crisp with controlled monochrome architectural toning */
+.hero-image {
+  filter: grayscale(100%) contrast(1.06) brightness(0.92);
+  will-change: transform;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    90deg,
+    var(--hero-scrim-start) 0%,
+    var(--hero-scrim-mid) 52%,
+    var(--hero-scrim-end) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 12, 12, 0.34) 0%,
+      rgba(12, 12, 12, 0.68) 46%,
+      rgba(12, 12, 12, 0.88) 100%
+    );
+  }
+}
+
+.mono-photo {
+  filter: grayscale(100%) contrast(1.04);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1), filter 450ms ease;
+}
+
+.program-card:hover .mono-photo {
+  transform: scale(1.035);
+  filter: grayscale(70%) contrast(1.06);
+}
+
+/* Hairline utility */
+.hairline-t {
+  border-top: 1px solid var(--border);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border);
+}
+
+.hairline-all {
+  border: 1px solid var(--border);
+}
+
+/* Identity Marquee Strip */
+.marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 2.25rem;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .marquee-item {
+    padding: 0 1.45rem;
+  }
+}
+
+/* Fallback CSS marquee when GSAP is unavailable (still pauses on hover) */
+html:not(.motion) .marquee-track {
+  animation: cssMarquee 32s linear infinite;
+}
+
+html:not(.motion) .marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes cssMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion) .marquee-track {
+    animation: none;
+  }
+}
+
+/* Word-by-word illumination in Tentang Kami */
+[data-light] {
+  display: inline;
+  transition: color 240ms ease;
+}
+
+html.motion:not(.motion-fallback) [data-light] {
+  opacity: 0.2;
+}
+
+/* KPI grid progressive initial state */
+html.motion:not(.motion-fallback) .kpi-item {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+}
+
+/* Program carousel reveal progressive initial state */
+html.motion:not(.motion-fallback) .program-reveal-card {
+  clip-path: inset(18% 12% 18% 12% round 32px);
+  opacity: 0.4;
+}
+
+.program-carousel-viewport {
+  overflow: hidden;
+}
+
+.program-carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.program-slide {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .program-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 639px) {
+  .program-slide {
+    flex: 0 0 86%;
+  }
+}
+
+/* Alur Pendaftaran — Ripple Slab + Radiating Rings */
+.ripple-slab {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--surface-muted);
+}
+
+html.motion:not(.motion-fallback) .ripple-slab-media {
+  clip-path: circle(8% at 88% 12%);
+}
+
+.ripple-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ripple-ring {
+  transform-box: view-box;
+  transform-origin: 88% 12%;
+  opacity: 0;
+}
+
+.wa-floating-circle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 5;
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  background-color: rgba(234, 234, 232, 0.94);
+  color: #121212;
+  border: 1px solid rgba(18, 18, 18, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms ease;
+}
+
+.wa-floating-circle:hover {
+  transform: scale(1.06);
+  background-color: #ffffff;
+}
+
+/* Steps Timeline Vertical Rail */
+.steps-list {
+  position: relative;
+}
+
+.steps-rail {
+  position: absolute;
+  left: 23px;
+  top: 28px;
+  bottom: 28px;
+  width: 1px;
+  background-color: var(--border);
+  pointer-events: none;
+}
+
+.steps-fill {
+  display: block;
+  width: 2px;
+  height: 100%;
+  margin-left: -0.5px;
+  background-color: var(--ink);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.step-circle {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease,
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.step-circle.is-lit,
+html:not(.motion) .step-circle,
+html.motion-fallback .step-circle {
+  background-color: var(--ink);
+  color: var(--ink-inverse);
+  border-color: var(--ink);
+}
+
+.step-circle.is-lit {
+  transform: scale(1.04);
+}
+
+/* Segmented Tabs */
+.tab-btn[aria-selected="true"] {
+  background-color: var(--ink);
+  color: var(--ink-inverse);
+}
+
+.tab-btn[aria-selected="false"] {
+  color: var(--ink-muted);
+}
+
+.tab-btn[aria-selected="false"]:hover {
+  color: var(--ink);
+}
+
+/* Google Form Embed Frame — Theme Harmonization */
+.gform-shell {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: #f0f0ee;
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+html[data-theme="dark"] .gform-shell {
+  background-color: #161614;
+}
+
+.gform-iframe {
+  display: block;
+  width: 100%;
+  height: clamp(680px, 78vh, 980px);
+  border: 0;
+  background-color: transparent;
+  transition: filter 320ms ease, opacity 320ms ease;
+}
+
+/* Harmonize cross-origin Google Form colors to Swiss monochrome Light/Dark palette */
+.gform-shell[data-theme-filter="on"] .gform-iframe {
+  filter: grayscale(100%) contrast(1.03) brightness(0.99);
+}
+
+html[data-theme="dark"] .gform-shell[data-theme-filter="on"] .gform-iframe {
+  filter: grayscale(100%) invert(0.915) contrast(0.96) brightness(0.96);
+}
+
+.gform-shell[data-theme-filter="off"] .gform-iframe {
+  filter: none;
+}
+
+.gform-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+
+.gform-loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gform-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border);
+  border-top-color: var(--ink);
+  animation: gformSpin 780ms linear infinite;
+}
+
+@keyframes gformSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom Checkbox */
+.doc-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.doc-checkbox:checked {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.doc-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--ink-inverse);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* FAQ Accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-item[data-open="true"] .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.accordion-plus {
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-item[data-open="true"] .accordion-plus {
+  transform: rotate(45deg);
+}
+
+/* Contact diagonal reveal initial state */
+html.motion:not(.motion-fallback) .contact-diagonal {
+  opacity: 0;
+  transform: translateX(90px) rotate(1.5deg);
+}
+
+/* Footer giant wordmark */
+.footer-wordmark-wrap {
+  overflow: hidden;
+  padding-top: 0.5rem;
+}
+
+.footer-wordmark {
+  font-size: clamp(2.65rem, 12.2vw, 11.2rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform;
+}
+
+html.motion:not(.motion-fallback) .footer-wordmark {
+  transform: translateY(58%);
+}
+
+/* Form controls */
+.form-field {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--ink);
+  padding: 0.85rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.form-field::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.72;
+}
+
+.form-field:focus {
+  outline: none;
+  border-color: var(--ink);
+  background-color: var(--surface);
+}
+
+.form-field[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+html[data-theme="dark"] .form-field[aria-invalid="true"] {
+  border-color: #f97066;
+}
+
+.field-error {
+  color: #b42318;
+}
+
+html[data-theme="dark"] .field-error {
+  color: #f97066;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Modal */
+.modal-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  background-color: var(--modal-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  transform: translateY(16px) scale(0.98);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Mobile drawer */
+.mobile-drawer {
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Safety fallback overrides when motion is disabled or timed out */
+html.motion-fallback [data-light],
+html.motion-fallback .kpi-item,
+html.motion-fallback .program-reveal-card,
+html.motion-fallback .ripple-slab-media,
+html.motion-fallback .contact-diagonal,
+html.motion-fallback .footer-wordmark {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+html.motion-fallback .steps-fill {
+  transform: scaleY(1) !important;
+}

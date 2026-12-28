@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4D3CE"/>
+      <stop offset="60%" stop-color="#B0AFA8"/>
+      <stop offset="100%" stop-color="#767570"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.045"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <rect width="900" height="1200" fill="url(#bg)"/>
+    <!-- Crisp wooden plank lines -->
+    <g stroke="#121212" stroke-opacity="0.1" stroke-width="2">
+      <line x1="0" y1="240" x2="900" y2="240"/>
+      <line x1="0" y1="480" x2="900" y2="480"/>
+      <line x1="0" y1="720" x2="900" y2="720"/>
+      <line x1="0" y1="960" x2="900" y2="960"/>
+    </g>
+
+    <!-- Morning diagonal shadow plane -->
+    <polygon points="0,0 440,0 140,1200 0,1200" fill="#181816" opacity="0.18"/>
+
+    <!-- Minimalist metal compass -->
+    <g transform="translate(450 560)">
+      <circle cx="14" cy="18" r="142" fill="#121212" opacity="0.22"/>
+      <circle cx="0" cy="0" r="140" fill="#2A2A28"/>
+      <circle cx="0" cy="0" r="122" fill="#E9E8E3"/>
+      <circle cx="0" cy="0" r="108" fill="none" stroke="#181817" stroke-width="1.5" opacity="0.35"/>
+      <!-- Compass ticks -->
+      <g stroke="#181817" stroke-width="2.5">
+        <line x1="0" y1="-108" x2="0" y2="-86"/>
+        <line x1="0" y1="86" x2="0" y2="108"/>
+        <line x1="-108" y1="0" x2="-86" y2="0"/>
+        <line x1="86" y1="0" x2="108" y2="0"/>
+      </g>
+      <!-- Geometric compass needle -->
+      <polygon points="0,-82 18,0 0,-8 -18,0" fill="#181817"/>
+      <polygon points="0,82 18,0 0,8 -18,0" fill="#7D7C76"/>
+      <circle cx="0" cy="0" r="9" fill="#F5F5F4" stroke="#181817" stroke-width="3"/>
+      <!-- Top ring loop -->
+      <circle cx="0" cy="-164" r="24" fill="none" stroke="#2A2A28" stroke-width="10"/>
+    </g>
+
+    <!-- Coiled natural rope motif along lower foreground -->
+    <g fill="none" stroke-linecap="round">
+      <ellipse cx="450" cy="915" rx="260" ry="64" stroke="#121212" stroke-opacity="0.18" stroke-width="26"/>
+      <ellipse cx="445" cy="900" rx="255" ry="62" stroke="#4D4C48" stroke-width="22"/>
+      <ellipse cx="445" cy="900" rx="255" ry="62" stroke="#CECDC7" stroke-dasharray="14 14" stroke-width="4" opacity="0.45"/>
+      <ellipse cx="445" cy="872" rx="215" ry="50" stroke="#363532" stroke-width="22"/>
+      <ellipse cx="445" cy="872" rx="215" ry="50" stroke="#E5E4DF" stroke-dasharray="14 14" stroke-width="4" opacity="0.4"/>
+    </g>
+  </g>
+</svg>
