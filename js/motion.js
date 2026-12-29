@@ -1,6 +1,6 @@
 /**
- * MTSS NURUL ILHAM — Motion, ScrollTrigger & Lenis Controller
- * Progressive enhancement with prefers-reduced-motion respect & 2.5s failsafe.
+ * MTSS NURUL ILHAM — Glowtide-Inspired Motion, Scroll & Lenis Controller
+ * Active across desktop, tablet, and mobile viewports (with prefers-reduced-motion respect).
  */
 (function () {
   'use strict';
@@ -12,36 +12,56 @@
   let lenisInstance = null;
 
   function triggerFallback() {
+    document.documentElement.classList.remove('motion');
     document.documentElement.classList.add('motion-fallback');
   }
 
-  // Failsafe timeout: content can never remain stuck hidden if CDNs stall
   const failsafeTimer = setTimeout(() => {
-    if (!initialized) {
-      triggerFallback();
-    }
-  }, 2500);
+    if (!initialized) triggerFallback();
+  }, 5000);
+
+  function setScrollLocked(locked) {
+    if (!lenisInstance) return;
+    if (locked) lenisInstance.stop();
+    else lenisInstance.start();
+  }
+
+  function refresh() {
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
 
   function splitWordsForLight(el) {
     if (!el || el.dataset.wordsSplit === 'true') return [];
     const raw = (el.dataset.rawText || el.textContent || '').trim();
     if (!raw) return [];
-    const words = raw.split(/\s+/);
-    el.innerHTML = words
+    el.innerHTML = raw
+      .split(/\s+/)
       .map((word) => `<span data-light>${word}</span>`)
       .join(' ');
     el.dataset.wordsSplit = 'true';
     return Array.from(el.querySelectorAll('[data-light]'));
   }
 
-  function init() {
-    if (prefersReduced) {
-      clearTimeout(failsafeTimer);
-      triggerFallback();
+  function onEnter(els, fn, margin = '0px 0px 12% 0px') {
+    const list = Array.from(els || []);
+    if (!list.length) return;
+    if (!('IntersectionObserver' in window)) {
+      fn(list);
       return;
     }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hits = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+        hits.forEach((t) => io.unobserve(t));
+        if (hits.length) fn(hits);
+      },
+      { rootMargin: margin }
+    );
+    list.forEach((el) => io.observe(el));
+  }
 
-    if (!window.gsap || !window.ScrollTrigger) {
+  function init() {
+    if (prefersReduced || !window.gsap || !window.ScrollTrigger) {
       clearTimeout(failsafeTimer);
       triggerFallback();
       return;
@@ -50,43 +70,56 @@
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({
+      ignoreMobileResize: true,
+      autoRefreshEvents: 'visibilitychange,load,resize'
+    });
 
-    // Ensure motion class is active for CSS progressive enhancement
-    document.documentElement.classList.add('motion');
+    const root = document.documentElement;
+    root.classList.remove('motion-fallback');
+    root.classList.add('motion');
     initialized = true;
     clearTimeout(failsafeTimer);
 
+    const desk = window.matchMedia('(min-width: 768px)');
+    const scrollToTarget = (target, offset = 0, duration = 1.15) => {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(target, { offset, duration });
+      } else {
+        const top =
+          typeof target === 'number'
+            ? target
+            : target.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    };
+
     // --------------------------------------------------------------
-    // 0. Lenis Smooth Scroll + GSAP Ticker + Top 2px Progress Bar
+    // 0. Lenis Smooth Scroll synced to GSAP ticker (Glowtide lerp: 0.1)
     // --------------------------------------------------------------
     if (window.Lenis) {
-      lenisInstance = new window.Lenis({
-        lerp: 0.1,
-        smoothWheel: true
-      });
+      lenisInstance = new window.Lenis({ lerp: 0.1, smoothWheel: true });
       lenisInstance.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
-      });
+      gsap.ticker.add((t) => lenisInstance.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Smooth anchor navigation with sticky header offset
-    const headerOffset = 80;
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const href = anchor.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (!target) return;
-        e.preventDefault();
-        if (lenisInstance) {
-          lenisInstance.scrollTo(target, { offset: -headerOffset, duration: 1.05 });
-        } else {
-          const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      const headerH = document.querySelector('.site-header')?.offsetHeight || 84;
+      const offset =
+        target.id === 'beranda'
+          ? 0
+          : target.classList.contains('hscroll-section')
+            ? -headerH
+            : -(headerH + 16);
+      scrollToTarget(target, offset, 1.25);
     });
 
     // Top 2px Scroll Progress Bar
@@ -105,55 +138,126 @@
     }
 
     // --------------------------------------------------------------
-    // 1. HERO: Scrub parallax background + subtle content drift
+    // 1. HERO: Entrance stagger & unobstructed campus stage parallax
     // --------------------------------------------------------------
-    const heroSection = document.getElementById('beranda');
-    const heroImage = document.getElementById('heroImage');
-    const heroContent = document.getElementById('heroContent');
-
-    if (heroSection && heroImage) {
-      gsap.to(heroImage, {
-        yPercent: 14,
-        scale: 1.09,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
+    const heroCopyItems = document.querySelectorAll('#heroContent > *');
+    if (heroCopyItems.length) {
+      gsap.from(heroCopyItems, {
+        y: 18,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'expo.out',
+        clearProps: 'transform,opacity'
       });
     }
 
-    if (heroSection && heroContent) {
-      gsap.to(heroContent, {
-        yPercent: -14,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
+    const heroStage = document.querySelector('.school-hero-stage');
+    if (heroStage) {
+      gsap.from(heroStage, {
+        y: 20,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'expo.out',
+        clearProps: 'transform,opacity'
       });
     }
 
+    const heroImg = document.getElementById('heroImage');
+    const heroMedia = document.querySelector('.school-hero-media');
+    if (heroImg && heroMedia) {
+      gsap.fromTo(
+        heroImg,
+        { scale: 1.03, yPercent: -1.5 },
+        {
+          scale: 1.08,
+          yPercent: 2.5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroMedia,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
+
     // --------------------------------------------------------------
-    // 2. TENTANG KAMI: Word-by-word illumination + Elastic KPI grid
+    // 2. TRUST STRIP, GENERAL REVEALS & IMAGE PARALLAX
+    // --------------------------------------------------------------
+    const kpiItems = Array.from(document.querySelectorAll('.kpi-item'));
+    if (kpiItems.length) {
+      const belowKpi = kpiItems.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.94);
+      if (belowKpi.length) {
+        gsap.set(belowKpi, { autoAlpha: 0, y: 20, scale: 0.96 });
+        onEnter(belowKpi, (els) => {
+          gsap.to(els, {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.55,
+            stagger: 0.05,
+            ease: 'expo.out',
+            clearProps: 'transform'
+          });
+        });
+      }
+    }
+
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]')).filter(
+      (el) => el.getBoundingClientRect().top > window.innerHeight * 0.96
+    );
+    if (revealEls.length) {
+      gsap.set(revealEls, { autoAlpha: 0, y: 22 });
+      onEnter(revealEls, (els) => {
+        gsap.to(els, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.05,
+          ease: 'expo.out',
+          clearProps: 'transform'
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      const v = parseFloat(el.dataset.parallax) || 0.08;
+      const safeScale = v <= 0.06 ? 1.1 : 1.14;
+      gsap.fromTo(
+        el,
+        { scale: safeScale, yPercent: -v * 100 },
+        {
+          scale: safeScale,
+          yPercent: v * 100,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el.parentElement || el,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    });
+
+    // --------------------------------------------------------------
+    // 3. TENTANG KAMI: Scrubbed word-by-word illumination (opacity only)
     // --------------------------------------------------------------
     const aboutParagraph = document.getElementById('aboutParagraph');
     const lightWords = splitWordsForLight(aboutParagraph);
     if (lightWords.length) {
       gsap.fromTo(
         lightWords,
-        { opacity: 0.2 },
+        { opacity: 0.24 },
         {
           opacity: 1,
-          stagger: 0.04,
           ease: 'none',
+          stagger: 0.08,
           scrollTrigger: {
             trigger: aboutParagraph,
-            start: 'top 84%',
+            start: 'top 86%',
             end: 'bottom 52%',
             scrub: true
           }
@@ -161,202 +265,319 @@
       );
     }
 
-    const kpiItems = document.querySelectorAll('.kpi-item');
-    if (kpiItems.length) {
-      gsap.to(kpiItems, {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 1.05,
-        stagger: 0.09,
-        ease: 'elastic.out(1, 0.72)',
-        scrollTrigger: {
-          trigger: '#statsGrid',
-          start: 'top 84%',
-          once: true
+    // --------------------------------------------------------------
+    // 4. UNIFIED PINNED VERTICAL -> HORIZONTAL SCROLL (Desktop & Mobile)
+    // --------------------------------------------------------------
+    function setupHorizontalSection(opts) {
+      const sec = document.getElementById(opts.sectionId);
+      const stage = sec && sec.querySelector('.hscroll-stage');
+      const track = document.getElementById(opts.trackId);
+      if (!sec || !stage || !track) return null;
+
+      const fill = opts.fillId ? document.getElementById(opts.fillId) : null;
+      const counter = opts.counterId ? document.getElementById(opts.counterId) : null;
+      const prevBtn = opts.prevId ? document.getElementById(opts.prevId) : null;
+      const nextBtn = opts.nextId ? document.getElementById(opts.nextId) : null;
+      const items = Array.from(track.querySelectorAll(opts.itemSelector));
+      const count = items.length;
+      let activeIdx = 0;
+
+      const getStickyTop = () => parseFloat(getComputedStyle(stage).top) || 0;
+      const dist = () => Math.max(0, track.scrollWidth - stage.clientWidth);
+      const getTravel = () => {
+        const d = dist();
+        if (d <= 0) return 0;
+        const ratio = window.innerWidth >= 1024 ? 0.68 : 0.85;
+        return Math.max(Math.round(d * ratio), Math.min(d, 320));
+      };
+      const setH = () => {
+        const travel = getTravel();
+        const cs = getComputedStyle(sec);
+        const borderY =
+          (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+        const stageH = stage.offsetHeight;
+        sec.style.height = travel > 0 ? `${Math.round(travel + stageH + borderY)}px` : 'auto';
+      };
+
+      ScrollTrigger.addEventListener('refreshInit', setH);
+      setH();
+
+      const updateNav = (progress) => {
+        const idx = count > 1 ? Math.min(count - 1, Math.max(0, Math.round(progress * (count - 1)))) : 0;
+        activeIdx = idx;
+        if (counter && count > 0) {
+          counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
         }
-      });
-    }
-
-    // --------------------------------------------------------------
-    // 3. STRIP IDENTITAS: Infinite horizontal marquee with hover & viewport pause
-    // --------------------------------------------------------------
-    const marqueeViewport = document.getElementById('identityMarqueeViewport');
-    const marqueeTrack = document.getElementById('identityMarqueeTrack');
-    if (marqueeViewport && marqueeTrack) {
-      const marqueeTween = gsap.to(marqueeTrack, {
-        xPercent: -50,
-        duration: 28,
-        ease: 'none',
-        repeat: -1
-      });
-
-      let isHovered = false;
-      let isInView = true;
-
-      const syncMarquee = () => {
-        if (!isHovered && isInView) {
-          marqueeTween.play();
-        } else {
-          marqueeTween.pause();
+        if (fill) gsap.set(fill, { scaleX: progress });
+        if (prevBtn) {
+          const disabled = idx === 0;
+          prevBtn.disabled = disabled;
+          prevBtn.classList.toggle('opacity-35', disabled);
+        }
+        if (nextBtn) {
+          const disabled = idx >= count - 1;
+          nextBtn.disabled = disabled;
+          nextBtn.classList.toggle('opacity-35', disabled);
         }
       };
 
-      marqueeViewport.addEventListener('mouseenter', () => {
-        isHovered = true;
-        syncMarquee();
-      });
-      marqueeViewport.addEventListener('mouseleave', () => {
-        isHovered = false;
-        syncMarquee();
-      });
-
-      ScrollTrigger.create({
-        trigger: marqueeViewport,
-        start: 'top bottom',
-        end: 'bottom top',
-        onToggle: (self) => {
-          isInView = self.isActive;
-          syncMarquee();
-        }
-      });
-    }
-
-    // --------------------------------------------------------------
-    // 4. PROGRAM & EKSTRAKURIKULER: Clip-path inset reveal
-    // --------------------------------------------------------------
-    const programCards = document.querySelectorAll('.program-reveal-card');
-    if (programCards.length) {
-      gsap.to(programCards, {
-        clipPath: 'inset(0% 0% 0% 0% round 24px)',
-        opacity: 1,
-        duration: 1.0,
-        stagger: 0.1,
-        ease: 'expo.out',
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
-          trigger: '#program',
-          start: 'top 76%',
-          once: true
+          trigger: sec,
+          start: () => `top ${getStickyTop()}px`,
+          end: () => `bottom ${getStickyTop() + stage.offsetHeight}px`,
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => updateNav(self.progress),
+          onRefresh: (self) => updateNav(self.progress)
         }
       });
+
+      tl.to(track, { x: () => -dist(), duration: 1 }, 0);
+
+      const imgs = opts.imgSelector ? track.querySelectorAll(opts.imgSelector) : [];
+      if (imgs.length) {
+        gsap.set(imgs, { scale: 1.15 });
+        tl.fromTo(imgs, { xPercent: -6 }, { xPercent: 6, duration: 1 }, 0);
+      }
+
+      if (opts.orbSelector) {
+        sec.querySelectorAll(opts.orbSelector).forEach((orb, i) => {
+          tl.fromTo(
+            orb,
+            { x: () => window.innerWidth * (0.25 + i * 0.2) },
+            { x: () => -window.innerWidth * (0.5 + i * 0.25), duration: 1 },
+            0
+          );
+        });
+      }
+
+      const jumpToIndex = (targetIdx) => {
+        const st = tl.scrollTrigger;
+        if (!st || count <= 1) return;
+        const clamped = Math.max(0, Math.min(count - 1, targetIdx));
+        const targetY = st.start + (clamped / (count - 1)) * (st.end - st.start);
+        scrollToTarget(targetY, 0, 0.8);
+      };
+
+      if (prevBtn) prevBtn.addEventListener('click', () => jumpToIndex(activeIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => jumpToIndex(activeIdx + 1));
+      updateNav(0);
+      return tl;
+    }
+
+    setupHorizontalSection({
+      sectionId: 'program',
+      trackId: 'programTrack',
+      fillId: 'programProgressFill',
+      counterId: 'programCounter',
+      prevId: 'programPrev',
+      nextId: 'programNext',
+      itemSelector: '.program-slide',
+      imgSelector: '.program-slide img'
+    });
+
+    setupHorizontalSection({
+      sectionId: 'galeri',
+      trackId: 'galTrack',
+      fillId: 'galProgressFill',
+      counterId: 'galCounter',
+      itemSelector: '.shot',
+      imgSelector: '.shot-frame img'
+    });
+
+    // --------------------------------------------------------------
+    // 5. DARK PANEL CONVERGING GRID (#keunggulan .pass-grid)
+    // --------------------------------------------------------------
+    const passGrid = document.querySelector('#keunggulan .pass-grid');
+    if (passGrid && passGrid.children.length) {
+      const cards = Array.from(passGrid.children);
+      const off = (c, axis) => {
+        const factorX = desk.matches ? 0.34 : 0.14;
+        const factorY = desk.matches ? 0.22 : 0.14;
+        if (axis === 'x') {
+          return (c.offsetLeft + c.offsetWidth / 2 - passGrid.offsetWidth / 2) * factorX;
+        }
+        return (c.offsetTop + c.offsetHeight / 2 - passGrid.offsetHeight / 2) * factorY + 36;
+      };
+      gsap.fromTo(
+        cards,
+        {
+          x: (_, c) => off(c, 'x'),
+          y: (_, c) => off(c, 'y'),
+          rotation: (_, c) => off(c, 'x') / 38
+        },
+        {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: passGrid,
+            start: 'top 92%',
+            end: 'top 34%',
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        }
+      );
     }
 
     // --------------------------------------------------------------
-    // 5. ALUR PENDAFTARAN: Ripple-slab + 4 radiating SVG rings + Steps Fill Rail
+    // 6. ALUR PENDAFTARAN: Scrubbed Ripple-Slab + Vertical Steps Rail
     // --------------------------------------------------------------
-    const rippleMedia = document.querySelector('.ripple-slab-media');
-    const rippleRings = document.querySelectorAll('.ripple-ring');
-    const alurSection = document.getElementById('alur');
+    const slab = document.querySelector('.ripple-slab');
+    const rippleSvg = slab && slab.querySelector('.ripple-rings');
+    const rippleMedia = slab && slab.querySelector('.ripple-slab-media');
+    const stepsImg = document.getElementById('stepsImage');
 
-    if (alurSection && rippleMedia) {
+    if (slab && rippleMedia) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const rings = [];
+      if (rippleSvg) {
+        rippleSvg.innerHTML = '';
+        for (let i = 0; i < 6; i++) {
+          const g = document.createElementNS(NS, 'g');
+          [
+            [14, 0.16],
+            [1.8, 0.85]
+          ].forEach(([w, op]) => {
+            const c = document.createElementNS(NS, 'circle');
+            c.setAttribute('cx', '88%');
+            c.setAttribute('cy', '12%');
+            c.setAttribute('r', '0');
+            c.setAttribute('fill', 'none');
+            c.setAttribute('stroke', 'var(--lime)');
+            c.setAttribute('stroke-width', String(w));
+            c.setAttribute('stroke-opacity', String(op));
+            g.append(c);
+          });
+          rippleSvg.append(g);
+          rings.push(g);
+        }
+      }
+
+      const reach = () => Math.hypot(slab.clientWidth, slab.clientHeight) + 60;
       const rippleTl = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
-          trigger: alurSection,
-          start: 'top 76%',
-          once: true
+          trigger: slab,
+          start: 'top 92%',
+          end: 'top 35%',
+          scrub: true,
+          invalidateOnRefresh: true
         }
       });
 
-      rippleTl.to(rippleMedia, {
-        clipPath: 'circle(155% at 88% 12%)',
-        duration: 1.15,
-        ease: 'expo.out'
+      rings.forEach((g, i) => {
+        rippleTl
+          .fromTo(g.children, { attr: { r: 0 } }, { attr: { r: reach }, duration: 1 }, i * 0.13)
+          .fromTo(g, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power1.in' }, i * 0.13 + 0.55);
       });
 
-      if (rippleRings.length) {
-        rippleTl.fromTo(
-          rippleRings,
-          { scale: 0.28, opacity: 0.85 },
-          {
-            scale: 1.9,
-            opacity: 0,
-            duration: 1.45,
-            stagger: 0.16,
-            ease: 'power2.out'
-          },
-          '-=0.95'
-        );
+      rippleTl.fromTo(
+        rippleMedia,
+        { clipPath: 'circle(12% at 88% 12%)' },
+        { clipPath: () => `circle(${reach()}px at 88% 12%)`, duration: 1, ease: 'power1.in' },
+        0.08
+      );
+
+      if (stepsImg) {
+        rippleTl.fromTo(stepsImg, { scale: 1.16 }, { scale: 1, duration: 1.2 }, 0);
       }
     }
 
     const stepsList = document.getElementById('stepsList');
     const stepsFill = document.getElementById('stepsFill');
+    const stepItems = Array.from(document.querySelectorAll('#stepsItems > *'));
     const stepCircles = Array.from(document.querySelectorAll('[data-step-circle]'));
 
     if (stepsList && stepsFill && stepCircles.length) {
+      gsap.set(stepsFill, { scaleY: 0 });
+      let marks = [];
+      const measure = () => {
+        const h = stepsList.offsetHeight || 1;
+        marks = stepItems.length
+          ? stepItems.map((el) => (el.offsetTop + 24) / h)
+          : stepCircles.map((_, i) => (stepCircles.length > 1 ? i / (stepCircles.length - 1) : 0));
+      };
+      measure();
       ScrollTrigger.create({
         trigger: stepsList,
-        start: 'top 68%',
-        end: 'bottom 60%',
+        start: 'top 65%',
+        end: 'bottom 62%',
         scrub: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          gsap.set(stepsFill, { scaleY: p });
-
-          stepCircles.forEach((circle, idx) => {
-            const threshold = stepCircles.length > 1 ? idx / (stepCircles.length - 1) : 0;
-            circle.classList.toggle('is-lit', p >= threshold - 0.04);
+        onRefresh: measure,
+        onUpdate: (s) => {
+          gsap.set(stepsFill, { scaleY: s.progress });
+          stepCircles.forEach((circle, i) => {
+            circle.classList.toggle('is-lit', s.progress >= (marks[i] ?? 0) - 0.04);
           });
         }
       });
     }
 
     // --------------------------------------------------------------
-    // 6. KONTAK & FOOTER: Diagonal contact entrance + Giant Wordmark rise
+    // 8. KONTAK & FOOTER: Diagonal entrance + Giant scrubbed wordmark
     // --------------------------------------------------------------
     const contactDiag = document.querySelector('.contact-diagonal');
     if (contactDiag) {
-      gsap.to(contactDiag, {
-        x: 0,
-        rotation: 0,
-        opacity: 1,
-        duration: 1.0,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: '#kontak',
-          start: 'top 78%',
-          once: true
-        }
+      gsap.set(contactDiag, { x: desk.matches ? 44 : 20, y: 16, rotation: 1, autoAlpha: 0 });
+      onEnter([contactDiag], (els) => {
+        gsap.to(els, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          autoAlpha: 1,
+          duration: 0.65,
+          ease: 'expo.out',
+          clearProps: 'transform'
+        });
       });
     }
 
     const footerWordmark = document.getElementById('footerWordmark');
     const footerEl = document.querySelector('footer');
     if (footerWordmark && footerEl) {
-      gsap.to(footerWordmark, {
-        yPercent: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: footerEl,
-          start: 'top 95%',
-          end: 'bottom bottom',
-          scrub: true
+      gsap.fromTo(
+        footerWordmark,
+        { yPercent: 52 },
+        {
+          yPercent: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: footerEl,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: true
+          }
         }
-      });
+      );
     }
 
-    // Final layout measurement once fonts/images finish
+    // --------------------------------------------------------------
+    // 9. RELIABLE REFRESH LIFECYCLE (Fonts, Load, Width-only Resize)
+    // --------------------------------------------------------------
+    ScrollTrigger.refresh();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
     window.addEventListener('load', () => ScrollTrigger.refresh());
-  }
 
-  function animateCarouselStep(slides) {
-    if (prefersReduced || !window.gsap || !slides || !slides.length) return;
-    window.gsap.fromTo(
-      slides,
-      { y: 12, opacity: 0.72 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.52,
-        stagger: 0.06,
-        ease: 'expo.out',
-        clearProps: 'transform,opacity'
-      }
-    );
+    let lastWidth = window.innerWidth;
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
   }
 
   window.MTSSMotion = {
     init,
-    animateCarouselStep
+    setScrollLocked,
+    refresh
   };
 })();

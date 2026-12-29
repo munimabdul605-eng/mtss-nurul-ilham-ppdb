@@ -1,8 +1,79 @@
 /**
- * KONFIGURASI TERPUSAT — MTSS NURUL ILHAM
- * Edit seluruh data sementara (jadwal, foto, link Maps, prestasi, fasilitas, dll.)
- * cukup dari satu file ini sebelum deploy atau saat data final sudah tersedia.
+ * KONFIGURASI TERPUSAT - MTSS NURUL ILHAM
+ * Seluruh profil madrasah, ekstrakurikuler, alur, jadwal, dan kontak SPMB
+ * dikelola terpusat dari file ini.
  */
+(function () {
+  const EDUCATION_OPTIONS = [
+    'Tidak Sekolah',
+    'SD/Sederajat',
+    'SLTP/Sederajat',
+    'SLTA/Sederajat',
+    'D1',
+    'D2',
+    'D3',
+    'D4/S1',
+    'S2',
+    'S3'
+  ];
+
+  const JOB_OPTIONS = [
+    'Tidak Bekerja',
+    'Pensiunan',
+    'PNS',
+    'TNI/Polri',
+    'Guru/Dosen',
+    'Pegawai Swasta / Karyawan Swasta',
+    'Wiraswasta',
+    'Pengacara/Jaksa/Hakim/Notaris',
+    'Seniman/Pelukis/Artis',
+    'Dokter/Bidan/Perawat',
+    'Pilot/Pramugara',
+    'Pedagang',
+    'Petani/Peternak',
+    'Nelayan',
+    'Buruh (Tani/Pabrik/Bangunan) / Buruh Harian Lepas',
+    'Sopir/Masinis/Kondektur',
+    'Politikus',
+    'Ibu Rumah Tangga',
+    'Lainnya'
+  ];
+
+  const INCOME_OPTIONS = [
+    'Tidak Berpenghasilan',
+    'Kurang dari 500.000',
+    '500.001 - 1.000.000',
+    '1.000.001 - 2.000.000',
+    '2.000.001 - 3.000.000',
+    '3.000.001 - 5.000.000',
+    'Lebih dari 5.000.000'
+  ];
+
+  const PARENT_STATUS_OPTIONS = ['Masih Hidup', 'Sudah Meninggal', 'Tidak Diketahui'];
+  const YES_NO_OPTIONS = ['Ya', 'Tidak'];
+
+  function makeParentSection(opts) {
+    const { key, title, shortTitle, roleLabel, nameEntry, statusEntry, nikEntry, pobEntry, dobEntry, eduEntry, jobEntry, incomeEntry, phoneEntry, optional, desc } = opts;
+    return {
+      id: key,
+      title,
+      shortTitle,
+      optional: Boolean(optional),
+      desc: desc || '',
+      fields: [
+        { entryId: nameEntry, type: 'text', label: `Nama ${roleLabel}`, required: !optional },
+        { entryId: statusEntry, type: 'radio', label: `Status ${roleLabel}`, required: !optional, options: opts.statusOptions || PARENT_STATUS_OPTIONS },
+        { entryId: nikEntry, type: 'text', label: `NIK ${roleLabel}`, hint: '16 digit angka sesuai KK/KTP', required: false, inputMode: 'numeric', pattern: '\\d{16}', maxLength: 16 },
+        { entryId: pobEntry, type: 'text', label: `Tempat Lahir ${roleLabel}`, required: false },
+        { entryId: dobEntry, type: 'date', label: `Tanggal Lahir ${roleLabel}`, required: false },
+        { entryId: eduEntry, type: 'select', label: `Pendidikan ${roleLabel}`, required: false, options: EDUCATION_OPTIONS },
+        { entryId: jobEntry, type: 'select', label: `Pekerjaan ${roleLabel}`, required: false, options: JOB_OPTIONS },
+        { entryId: incomeEntry, type: 'select', label: `Penghasilan ${roleLabel} (per bulan)`, required: false, options: INCOME_OPTIONS },
+        { entryId: phoneEntry, type: 'tel', label: `No. HP ${roleLabel}`, required: false, inputMode: 'tel', pattern: '[0-9+\\-\\s]{9,16}', maxLength: 16 }
+      ]
+    };
+  }
+
 window.SITE_CONFIG = {
   identity: {
     schoolName: 'MTSS Nurul Ilham',
@@ -14,62 +85,205 @@ window.SITE_CONFIG = {
     locationShort: 'Cikancung, Kab. Bandung',
     logoPath: 'assets/logo.png',
     heroHeadlineLine1: 'MTSS Nurul Ilham',
-    heroHeadlineLine2: 'PPDB 2026/2027',
+    heroHeadlineLine2: 'Madrasah Tsanawiyah di Cikancung, Kab. Bandung.',
     heroSummary:
-      'Terakreditasi B di bawah naungan Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung.',
-    aboutTitle: 'Tentang Kami',
+      'Di bawah naungan Yayasan Bakti Bintang Raya, kami mendidik siswa melalui pelajaran umum, pembiasaan ibadah, dan pembinaan sikap sehari-hari.',
+    aboutTitle: 'Profil Madrasah',
     aboutParagraph:
-      'MTSS Nurul Ilham adalah madrasah tsanawiyah swasta di bawah naungan Yayasan Bakti Bintang Raya yang berkomitmen menghadirkan pendidikan Islam dan akademik yang tertib, berkarakter, serta relevan dengan kebutuhan peserta didik. Berlokasi di Kecamatan Cikancung, Kabupaten Bandung, kami membuka Penerimaan Peserta Didik Baru Tahun Ajaran 2026/2027 bagi lulusan SD maupun MI.',
+      'MTSS Nurul Ilham adalah madrasah tsanawiyah di Desa Mandalasari, Cikancung, yang memadukan kurikulum Kementerian Agama dengan pembiasaan ibadah dan disiplin harian. Guru dan wali kelas mendampingi setiap siswa belajar dengan tertib agar siap melanjutkan ke jenjang berikutnya.',
     footerNote:
-      'Seluruh jadwal definitif, pembaruan fasilitas, dan daftar prestasi dapat dikonfirmasi langsung melalui sekretariat panitia PPDB.'
+      'Informasi resmi jadwal, persyaratan, dan pendaftaran murid baru dapat dikonfirmasi langsung melalui sekretariat MTSS Nurul Ilham.'
   },
 
   media: {
-    heroImage: 'assets/hero-madrasah.svg',
-    heroAlt: 'Lingkungan dan arsitektur gedung MTSS Nurul Ilham Cikancung',
-    stepsImage: 'assets/alur-arsitektur.svg',
-    stepsAlt: 'Lorong arsitektural minimalis dengan pencahayaan pagi'
+    heroImage: 'assets/gedung-nurul-ilham.jpg',
+    heroAlt: 'Gedung Utama MTSS Nurul Ilham, Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung',
+    showcaseBanner: 'assets/banner-kurikulum.jpg',
+    showcaseBannerAlt: 'Suasana belajar siswa madrasah di halaman rindang pada pagi hari',
+    stepsImage: 'assets/upacara-bendera.jpg',
+    stepsAlt: 'Upacara bendera dan pembinaan kedisiplinan siswa MTSS Nurul Ilham di lapangan madrasah'
   },
+
+  heroSlides: [
+    {
+      image: 'assets/gedung-nurul-ilham.jpg',
+      objectPosition: 'center 40%',
+      tag: 'Gedung Utama',
+      caption: 'MTSS Nurul Ilham, Desa Mandalasari, Kec. Cikancung, Kab. Bandung',
+      alt: 'Gedung Utama MTSS Nurul Ilham, Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung'
+    },
+    {
+      image: 'assets/kebersamaan-santri.jpg',
+      objectPosition: 'center 55%',
+      tag: 'Foto Bersama',
+      caption: 'Pimpinan, dewan guru, dan siswa di halaman MTSS Nurul Ilham',
+      alt: 'Pimpinan, dewan guru, dan siswa di halaman depan gedung MTSS Nurul Ilham'
+    },
+    {
+      image: 'assets/wisuda-siswa.jpg',
+      objectPosition: 'center 48%',
+      tag: 'Wisuda Kelas IX',
+      caption: 'Pelepasan lulusan MTSS Nurul Ilham',
+      alt: 'Wisuda dan pelepasan siswa MTSS Nurul Ilham'
+    }
+  ],
 
   contact: {
     committeeName: 'Muhamad Mudrikah',
-    committeeRole: 'Panitia PPDB 2026/2027',
+    committeeRole: 'Panitia SPMB 2026/2027',
     whatsappDisplay: '085860069318',
-    whatsappNumber: '6285860069318', // format internasional tanpa tanda +
-    serviceHours: '07:00 - 11:50 WIB',
+    whatsappNumber: '6285860069318',
+    serviceHours: '07.00–11.50 WIB',
     serviceDays: 'Hari Layanan Sekretariat',
     address:
       'Jl. Cicalengka - Majalaya KM. 4,2, Desa Mandalasari, Kec. Cikancung, Kab. Bandung, Jawa Barat',
     socialHandle: '@nurulilhamgallery',
     instagramUrl: 'https://www.instagram.com/nurulilhamgallery/',
     youtubeUrl: 'https://www.youtube.com/@nurulilhamgallery',
-    // Pencarian Google Maps default. Jika sudah memiliki link embed iframe resmi, isi mapsEmbedUrl di bawah.
     mapsSearchUrl:
       'https://www.google.com/maps/search/?api=1&query=MTSS+Nurul+Ilham+Cikancung+Kabupaten+Bandung',
     mapsEmbedUrl: ''
   },
 
-  ppdbForm: {
+  spmbForm: {
     googleFormUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSdbWrGxie1-FGJvImtFOF1qz7ozn32VHx4qp7okwRPO1SanNg/viewform',
-    googleFormEmbedUrl:
-      'https://docs.google.com/forms/d/e/1FAIpQLSdbWrGxie1-FGJvImtFOF1qz7ozn32VHx4qp7okwRPO1SanNg/viewform?embedded=true'
+    formResponseUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLSdbWrGxie1-FGJvImtFOF1qz7ozn32VHx4qp7okwRPO1SanNg/formResponse',
+    pageHistory: '0,1,2,3,4,5,6',
+    confirmationMessage:
+      'Terima kasih. Data pendaftaran SPMB 2026/2027 MTSS Nurul Ilham telah berhasil dikirim.',
+    sections: [
+      {
+        id: 'bagian-1',
+        title: 'BAGIAN 1: DATA DIRI SISWA',
+        shortTitle: 'Data Siswa',
+        optional: false,
+        desc: 'Mohon isi data sesuai Kartu Keluarga (KK), Akta Kelahiran, dan Ijazah/Raport SD/MI.',
+        fields: [
+          { entryId: '1916144316', type: 'text', label: 'NISN', hint: '10 digit Nomor Induk Siswa Nasional (kosongkan jika belum punya)', required: false, inputMode: 'numeric', pattern: '\\d{10}', maxLength: 10 },
+          { entryId: '719090119', type: 'text', label: 'NIK Siswa', hint: '16 digit angka sesuai Kartu Keluarga', required: true, inputMode: 'numeric', pattern: '\\d{16}', maxLength: 16 },
+          { entryId: '189230190', type: 'text', label: 'Nama Lengkap Siswa', hint: 'Isi dengan huruf kapital sesuai Akta Kelahiran / KK', required: true, autocomplete: 'name' },
+          { entryId: '881866794', type: 'text', label: 'Tempat Lahir', required: true },
+          { entryId: '62088457', type: 'date', label: 'Tanggal Lahir', required: true, autocomplete: 'bday' },
+          { entryId: '491474233', type: 'radio', label: 'Jenis Kelamin (L/P)', required: true, compactGrid: true, options: [{ value: 'L', label: 'Laki-laki (L)' }, { value: 'P', label: 'Perempuan (P)' }] },
+          { entryId: '16879130', type: 'text', label: 'Anak ke-', hint: 'Contoh: 1', required: true, inputMode: 'numeric', pattern: '\\d{1,2}', maxLength: 2 },
+          { entryId: '1732909540', type: 'text', label: 'Jumlah Saudara', hint: 'Contoh: 2', required: true, inputMode: 'numeric', pattern: '\\d{1,2}', maxLength: 2 },
+          { entryId: '1567866191', type: 'select', label: 'Agama', required: true, options: ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu'] },
+          { entryId: '12439614', type: 'text', label: 'Cita-Cita', hint: 'Contoh: TNI, Guru, Dokter (boleh ditambah rencana sekolah lanjutan)', required: false },
+          { entryId: '1126825167', type: 'tel', label: 'No. HP Siswa / WhatsApp Aktif', hint: 'Contoh: 0812xxxxxxxx', required: true, inputMode: 'tel', autocomplete: 'tel', pattern: '[0-9+\\-\\s]{9,16}', maxLength: 16 },
+          { entryId: '1170464277', type: 'radio', label: 'Hobi', required: false, allowOther: true, options: ['Olahraga', 'Kesenian', 'Membaca', 'Menulis', 'Traveling', 'Mengaji'] }
+        ]
+      },
+      {
+        id: 'bagian-2',
+        title: 'BAGIAN 2: ALAMAT & TEMPAT TINGGAL',
+        shortTitle: 'Alamat',
+        optional: false,
+        desc: 'Lengkapi alamat tempat tinggal siswa sesuai domisili saat ini dan Nomor Kartu Keluarga.',
+        fields: [
+          { entryId: '146770190', type: 'radio', label: 'Jenis Tempat Tinggal', required: true, allowOther: true, options: ['Bersama Orang Tua', 'Asrama Madrasah', 'Kontrak/Kost', 'Tinggal dengan Saudara/Wali', 'Panti Asuhan'] },
+          { entryId: '1577815516', type: 'text', label: 'Provinsi', hint: 'Contoh: JAWA BARAT', required: true, autocomplete: 'address-level1' },
+          { entryId: '1785994577', type: 'text', label: 'Kabupaten/Kota', hint: 'Contoh: BANDUNG', required: true, autocomplete: 'address-level2' },
+          { entryId: '557500648', type: 'text', label: 'Kecamatan', hint: 'Contoh: CIKANCUNG', required: true, autocomplete: 'address-level3' },
+          { entryId: '232323997', type: 'text', label: 'Desa/Kelurahan', hint: 'Contoh: SRIRAHAYU', required: true, autocomplete: 'address-level4' },
+          { entryId: '1992613722', type: 'textarea', label: 'Alamat Jalan/Dusun & RT/RW', hint: 'Contoh: KP. CIPARI RT/RW 25/10', required: true, autocomplete: 'street-address' },
+          { entryId: '1335364280', type: 'text', label: 'Titik Koordinat Rumah', hint: 'Opsional (contoh: -6.987654, 107.876543)', required: false },
+          { entryId: '1160718527', type: 'text', label: 'Kode Pos', hint: 'Contoh: 40396', required: true, inputMode: 'numeric', autocomplete: 'postal-code', pattern: '\\d{5}', maxLength: 5 },
+          { entryId: '1791077721', type: 'select', label: 'Transportasi yang Digunakan ke Madrasah', required: true, options: ['Jalan Kaki', 'Sepeda', 'Sepeda Motor', 'Mobil Pribadi', 'Antar Jemput Sekolah', 'Angkutan Umum'] },
+          { entryId: '1308829798', type: 'radio', label: 'Jarak Tempat Tinggal ke Madrasah', required: true, options: ['Kurang dari 5 km', 'Antara 5 - 10 km', 'Antara 11 - 20 km', 'Antara 21 - 30 km', 'Lebih dari 30 km'] },
+          { entryId: '191316913', type: 'radio', label: 'Waktu Tempuh ke Madrasah', required: true, options: ['1-10 menit', '10-19 menit', '20-29 menit', '30-39 menit', '1-2 jam', 'Lebih dari 2 jam'] },
+          { entryId: '2135996869', type: 'text', label: 'No. KK (Kartu Keluarga)', hint: '16 digit angka sesuai Kartu Keluarga', required: true, inputMode: 'numeric', pattern: '\\d{16}', maxLength: 16 }
+        ]
+      },
+      {
+        id: 'bagian-3',
+        title: 'BAGIAN 3: ASAL SEKOLAH & RIWAYAT IMUNISASI',
+        shortTitle: 'Asal Sekolah',
+        optional: false,
+        desc: 'Informasi sekolah asal SD/MI serta riwayat pendidikan anak usia dini dan imunisasi.',
+        fields: [
+          { entryId: '413005476', type: 'radio', label: 'Jenis Asal Sekolah', required: true, allowOther: true, options: ['SD', 'MI', 'Paket A', 'Homeschooling', 'Pondok Pesantren'] },
+          { entryId: '2074293658', type: 'radio', label: 'Status Asal Sekolah', required: true, compactGrid: true, options: ['NEGERI', 'SWASTA'] },
+          { entryId: '371204830', type: 'text', label: 'NPSN Asal Sekolah', hint: '8 digit NPSN SD / 12 digit NSM MI (jika tahu)', required: false, inputMode: 'numeric', maxLength: 12 },
+          { entryId: '836893064', type: 'text', label: 'Nama Sekolah/Madrasah Asal', hint: 'Contoh: SDN PANGADUNGAN', required: true },
+          { entryId: '1757863416', type: 'radio', label: 'Pernah TK?', required: false, compactGrid: true, options: YES_NO_OPTIONS },
+          { entryId: '536184711', type: 'radio', label: 'Pernah PAUD?', required: false, compactGrid: true, options: YES_NO_OPTIONS },
+          { entryId: '428972133', type: 'radio', label: 'Imunisasi Hepatitis', required: false, compactGrid: true, subGroup: 'Riwayat Imunisasi', options: YES_NO_OPTIONS },
+          { entryId: '1361658204', type: 'radio', label: 'Imunisasi BCG', required: false, compactGrid: true, subGroup: 'Riwayat Imunisasi', options: YES_NO_OPTIONS },
+          { entryId: '21992862', type: 'radio', label: 'Imunisasi DPT', required: false, compactGrid: true, subGroup: 'Riwayat Imunisasi', options: YES_NO_OPTIONS },
+          { entryId: '800177445', type: 'radio', label: 'Imunisasi Polio', required: false, compactGrid: true, subGroup: 'Riwayat Imunisasi', options: YES_NO_OPTIONS },
+          { entryId: '1147843397', type: 'radio', label: 'Imunisasi Campak', required: false, compactGrid: true, subGroup: 'Riwayat Imunisasi', options: YES_NO_OPTIONS },
+          { entryId: '1017639017', type: 'radio', label: 'Vaksin COVID-19', required: false, compactGrid: true, subGroup: 'Riwayat Imunisasi', options: YES_NO_OPTIONS }
+        ]
+      },
+      makeParentSection({
+        key: 'bagian-4',
+        title: 'BAGIAN 4: DATA AYAH KANDUNG',
+        shortTitle: 'Data Ayah',
+        roleLabel: 'Ayah',
+        nameEntry: '1054939729',
+        statusEntry: '528459666',
+        nikEntry: '1416357361',
+        pobEntry: '1081114196',
+        dobEntry: '501336192',
+        eduEntry: '563221415',
+        jobEntry: '1753884841',
+        incomeEntry: '1910816987',
+        phoneEntry: '1404831322'
+      }),
+      makeParentSection({
+        key: 'bagian-5',
+        title: 'BAGIAN 5: DATA IBU KANDUNG',
+        shortTitle: 'Data Ibu',
+        roleLabel: 'Ibu',
+        nameEntry: '1453314365',
+        statusEntry: '1007737598',
+        nikEntry: '1900904467',
+        pobEntry: '88200199',
+        dobEntry: '264302336',
+        eduEntry: '1947823364',
+        jobEntry: '1802661349',
+        incomeEntry: '1345947322',
+        phoneEntry: '169404974'
+      }),
+      makeParentSection({
+        key: 'bagian-6',
+        title: 'BAGIAN 6: DATA WALI (OPSIONAL)',
+        shortTitle: 'Data Wali',
+        roleLabel: 'Wali',
+        optional: true,
+        desc: 'Diisi hanya jika siswa tinggal bersama wali (selain orang tua kandung).',
+        statusOptions: ['Sama dengan Ayah', 'Sama dengan Ibu', 'Lainnya'],
+        nameEntry: '641145208',
+        statusEntry: '1920307359',
+        nikEntry: '2024772102',
+        pobEntry: '1298639370',
+        dobEntry: '1201170920',
+        eduEntry: '63703358',
+        jobEntry: '744559087',
+        incomeEntry: '1267916395',
+        phoneEntry: '229176553'
+      }),
+      {
+        id: 'bagian-7',
+        title: 'BAGIAN 7: BANTUAN SOSIAL (OPSIONAL)',
+        shortTitle: 'Bantuan Sosial',
+        optional: true,
+        desc: 'Kosongkan jika tidak memiliki kartu bantuan.',
+        fields: [
+          { entryId: '172644743', type: 'text', label: 'No. KIP (Kartu Indonesia Pintar)', required: false },
+          { entryId: '913644089', type: 'text', label: 'No. KKS (Kartu Keluarga Sejahtera)', required: false },
+          { entryId: '1483780503', type: 'text', label: 'No. PKH (Program Keluarga Harapan)', required: false }
+        ]
+      }
+    ]
   },
 
   stats: [
-    { value: 'Akreditasi B', label: 'Status Akreditasi Madrasah', tabular: false },
-    { value: '70009196', label: 'Nomor Pokok Sekolah Nasional (NPSN)', tabular: true },
-    { value: '4+', label: 'Ekstrakurikuler Aktif', tabular: true },
-    { value: '2026/2027', label: 'Tahun Ajaran PPDB', tabular: true }
-  ],
-
-  identityStrip: [
-    { label: 'Akreditasi B', icon: 'shield' },
-    { label: 'NPSN 70009196', icon: 'grid', tabular: true },
-    { label: 'Pramuka', icon: 'compass' },
-    { label: 'Kaligrafi', icon: 'pen' },
-    { label: 'Tahfidz', icon: 'book' },
-    { label: 'Hadroh', icon: 'disc' }
+    { category: 'Akreditasi', value: 'Akreditasi B', label: 'Terakreditasi resmi BAN-PDM', tabular: false },
+    { category: 'Nomor Pokok', value: '70009196', label: 'NPSN terdaftar Kemenag RI', tabular: true },
+    { category: 'Ekstrakurikuler', value: '4 Bidang', label: 'Tahfidz, Kaligrafi, Pramuka & Hadroh', tabular: false }
   ],
 
   programs: [
@@ -77,44 +291,48 @@ window.SITE_CONFIG = {
       id: 'tahfidz',
       number: '01',
       title: 'Tahfidz',
-      category: 'Program Keagamaan',
+      category: 'Keagamaan',
       description:
-        'Pembinaan hafalan Al-Qur’an bertahap dengan perhatian pada makhraj, tajwid, dan ketekunan murajaah harian.',
-      meta: 'Jadwal pembinaan: Info via WA Panitia',
-      image: 'assets/program-tahfidz.svg',
-      alt: 'Mushaf Al-Qur’an terbuka di ruang belajar MTSS Nurul Ilham'
+        'Latihan hafalan Al-Qur’an bertahap dengan bimbingan makhraj, tajwid, dan murajaah rutin bersama guru pembimbing.',
+      meta: 'Keagamaan · Pembinaan Rutin',
+      image: 'assets/program-tahfidz.jpg',
+      objectPosition: 'center center',
+      alt: 'Mushaf Al-Qur’an di atas rehal kayu di ruang kelas yang terang untuk kegiatan Tahfidz'
     },
     {
       id: 'kaligrafi',
       number: '02',
       title: 'Kaligrafi',
-      category: 'Seni & Literasi Islam',
+      category: 'Seni Tulis',
       description:
-        'Latihan seni tulis khat Arab untuk mengasah ketelitian, estetika visual, kesabaran, dan apresiasi khazanah Islam.',
-      meta: 'Jadwal pembinaan: Info via WA Panitia',
-      image: 'assets/program-kaligrafi.svg',
+        'Latihan menulis khat Arab untuk melatih ketelitian, kerapian, dan kesabaran siswa dalam berkarya.',
+      meta: 'Seni Tulis · Latihan Terjadwal',
+      image: 'assets/program-kaligrafi.jpg',
+      objectPosition: 'center center',
       alt: 'Peralatan kaligrafi Arab dengan pena qalam dan tinta'
     },
     {
       id: 'pramuka',
       number: '03',
       title: 'Pramuka',
-      category: 'Kepanduan & Karakter',
+      category: 'Kepanduan',
       description:
-        'Kegiatan kepramukaan terstruktur untuk membentuk kemandirian, disiplin, kepemimpinan, dan kepedulian sosial siswa.',
-      meta: 'Jadwal pembinaan: Info via WA Panitia',
-      image: 'assets/program-pramuka.svg',
-      alt: 'Perlengkapan kepramukaan simpul tali dan kompas di meja kayu'
+        'Kegiatan kepramukaan dan baris-berbaris untuk melatih kemandirian, kedisiplinan, kerja sama, dan tanggung jawab.',
+      meta: 'Kepanduan · Latihan Pekanan',
+      image: 'assets/ekskul-pramuka.jpg',
+      objectPosition: 'center center',
+      alt: 'Perlengkapan Pramuka berupa hasduk merah putih, kompas, dan tali temali kepanduan'
     },
     {
       id: 'hadroh',
       number: '04',
       title: 'Hadroh',
-      category: 'Seni Musik Islami',
+      category: 'Seni Musik',
       description:
-        'Wadah ekspresi seni rebana dan shalawat yang menumbuhkan kekompakan tim, rasa percaya diri, serta kecintaan pada tradisi Islam.',
-      meta: 'Jadwal pembinaan: Info via WA Panitia',
+        'Latihan musik rebana dan shalawat untuk melatih kekompakan tim sekaligus menjaga tradisi seni islami di madrasah.',
+      meta: 'Seni Musik · Latihan & Pentas',
       image: 'assets/program-hadroh.jpg',
+      objectPosition: 'center center',
       alt: 'Alat musik tradisional hadroh dan rebana kayu minimalis'
     }
   ],
@@ -122,49 +340,49 @@ window.SITE_CONFIG = {
   steps: [
     {
       number: '01',
-      title: 'Konsultasi Awal',
+      title: 'Tanya Informasi',
       description:
-        'Hubungi panitia PPDB melalui WhatsApp atau datang ke sekretariat pada jam layanan 07:00 - 11:50 WIB untuk memperoleh informasi awal pendaftaran.',
+        'Hubungi panitia SPMB melalui WhatsApp atau datang ke sekretariat madrasah pada pukul 07.00–11.50 WIB untuk menanyakan ketentuan pendaftaran.',
       icon: 'chat'
     },
     {
       number: '02',
-      title: 'Pengisian Formulir',
+      title: 'Isi Formulir SPMB',
       description:
-        'Lengkapi formulir daring pada halaman ini atau formulir fisik di sekretariat madrasah dengan data calon peserta didik dan orang tua/wali.',
+        'Isi formulir pendaftaran resmi melalui Google Forms yang tersedia di halaman ini atau langsung di sekretariat madrasah.',
       icon: 'file'
     },
     {
       number: '03',
-      title: 'Verifikasi Berkas',
+      title: 'Serahkan Berkas',
       description:
-        'Siapkan dan serahkan kelengkapan administrasi seperti KK, Akta Kelahiran, Ijazah/SKL SD atau MI, kartu NISN, pas foto, serta berkas pendukung bila ada.',
+        'Serahkan fotokopi Kartu Keluarga, Akta Kelahiran, Ijazah atau SKL SD/MI, bukti NISN, pas foto terbaru, serta dokumen pendukung jika ada.',
       icon: 'check'
     },
     {
       number: '04',
-      title: 'Observasi / Tes',
+      title: 'Pemetaan Awal',
       description:
-        'Ikuti sesi observasi atau pemetaan kemampuan dasar sesuai arahan panitia untuk membantu penyesuaian pembinaan awal peserta didik.',
+        'Calon murid baru mengikuti sesi pemetaan kemampuan dasar dan membaca Al-Qur’an sesuai jadwal panitia.',
       icon: 'eye'
     },
     {
       number: '05',
       title: 'Pengumuman & Daftar Ulang',
       description:
-        'Hasil seleksi dan ketentuan daftar ulang akan disampaikan langsung oleh panitia PPDB sesuai jadwal yang berlaku pada tahun ajaran 2026/2027.',
+        'Hasil seleksi dan jadwal daftar ulang disampaikan resmi oleh panitia SPMB mengikuti kalender tahun ajaran 2026/2027.',
       icon: 'flag'
     }
   ],
 
   schedule: [
-    { stage: 'Gelombang 1', date: 'Info via WA Panitia', note: 'Pendaftaran tahap awal' },
-    { stage: 'Gelombang 2', date: 'Info via WA Panitia', note: 'Pendaftaran tahap lanjutan' },
-    { stage: 'Tes / Observasi', date: 'Info via WA Panitia', note: 'Jadwal diinformasikan panitia' },
+    { stage: 'Gelombang 1', date: 'Dikonfirmasi Sekretariat', note: 'Pendaftaran tahap awal' },
+    { stage: 'Gelombang 2', date: 'Dikonfirmasi Sekretariat', note: 'Pendaftaran tahap lanjutan' },
+    { stage: 'Pemetaan Awal', date: 'Setelah Verifikasi Berkas', note: 'Dijadwalkan kepada pendaftar' },
     {
       stage: 'Pengumuman & Daftar Ulang',
-      date: 'Info via WA Panitia',
-      note: 'Konfirmasi melalui sekretariat'
+      date: 'Kalender TA 2026/2027',
+      note: 'Disampaikan resmi oleh panitia'
     }
   ],
 
@@ -177,41 +395,22 @@ window.SITE_CONFIG = {
     { id: 'kip', label: 'KIP / PKH / Sertifikat Prestasi (jika ada)', required: false }
   ],
 
-  // Slot terstruktur tanpa data fiktif — edit array ini saat data resmi sekolah siap.
-  facilities: [
-    { code: 'F-01', title: 'Ruang Belajar & Lingkungan Madrasah', status: 'Menyusul / Pembaruan data sekolah' },
-    { code: 'F-02', title: 'Sarana Ibadah & Pembinaan Tahfidz', status: 'Menyusul / Pembaruan data sekolah' },
-    { code: 'F-03', title: 'Ruang Kegiatan Ekstrakurikuler', status: 'Menyusul / Pembaruan data sekolah' },
-    { code: 'F-04', title: 'Sekretariat & Layanan Administrasi', status: 'Menyusul / Pembaruan data sekolah' }
-  ],
-
-  achievements: [
-    { year: '—', title: 'Prestasi Akademik / Non-Akademik 01', status: 'Menyusul / Pembaruan data sekolah' },
-    { year: '—', title: 'Prestasi Akademik / Non-Akademik 02', status: 'Menyusul / Pembaruan data sekolah' },
-    { year: '—', title: 'Prestasi Akademik / Non-Akademik 03', status: 'Menyusul / Pembaruan data sekolah' },
-    { year: '—', title: 'Prestasi Akademik / Non-Akademik 04', status: 'Menyusul / Pembaruan data sekolah' }
-  ],
-
   faqs: [
     {
       question: 'Apakah lulusan SD umum (non-MI) dapat mendaftar di MTSS Nurul Ilham?',
       answer:
-        'Ya, MTSS Nurul Ilham menerima calon peserta didik baik dari lulusan SD umum maupun MI. Pembinaan keagamaan dan penyesuaian dasar dilakukan secara bertahap bersama guru dan wali kelas.'
+        'Ya. MTSS Nurul Ilham menerima calon murid baru dari lulusan SD umum maupun MI. Pembinaan dasar keagamaan dan penyesuaian belajar didampingi bertahap oleh wali kelas dan dewan guru.'
     },
     {
-      question: 'Apakah ada tes masuk seperti baca Al-Qur’an atau akademik?',
+      question: 'Bagaimana pelaksanaan pemetaan calon murid baru?',
       answer:
-        'Calon peserta didik akan diarahkan mengikuti observasi atau pemetaan kemampuan dasar sesuai ketentuan panitia. Informasi teknis pelaksanaan dan jadwalnya dapat dikonfirmasi langsung melalui WhatsApp panitia.'
+        'Calon murid baru mengikuti sesi pemetaan kemampuan dasar dan membaca Al-Qur’an agar madrasah dapat menentukan pendampingan belajar sejak awal masuk.'
     },
     {
-      question: 'Apakah tersedia jalur prestasi, beasiswa, atau keringanan bagi siswa yatim dan pemegang KIP?',
+      question: 'Apakah siswa berprestasi atau pemegang KIP/PKH dapat melampirkan berkas pendukung?',
       answer:
-        'Calon siswa yang memiliki KIP/PKH, sertifikat prestasi, atau memerlukan informasi program keringanan dipersilakan melampirkan berkas pendukung dan berkonsultasi langsung dengan panitia PPDB di sekretariat.'
-    },
-    {
-      question: 'Kapan jam layanan sekretariat PPDB dan siapa yang dapat dihubungi?',
-      answer:
-        'Sekretariat melayani pada pukul 07:00 - 11:50 WIB. Untuk informasi cepat, Anda dapat menghubungi panitia PPDB atas nama Muhamad Mudrikah melalui WhatsApp di nomor 085860069318.'
+        'Ya. Calon murid baru yang memiliki sertifikat prestasi maupun kartu KIP/PKH dapat melampirkannya saat penyerahan berkas di sekretariat sesuai ketentuan madrasah.'
     }
   ]
 };
+})();
