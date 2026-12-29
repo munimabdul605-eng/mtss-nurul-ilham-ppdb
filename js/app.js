@@ -764,10 +764,8 @@
     const resetFormBtn = $('#spmbResetFormBtn');
     const draftStatus = $('#spmbDraftStatus');
     const clearDraftBtn = $('#spmbClearDraftBtn');
-    const bottomBar = $('#spmbBottomBar');
     const extLink = $('#gformExternalLink');
     const fallbackLink = $('#spmbFallbackFormLink');
-    const confirmWaBtn = $('#gformConfirmWaBtn');
 
     if (!form || !stepsRoot || !cfg.spmbForm || !Array.isArray(cfg.spmbForm.sections)) return;
 
@@ -780,11 +778,6 @@
     if (cfg.spmbForm.formResponseUrl) form.action = cfg.spmbForm.formResponseUrl;
     if (extLink && cfg.spmbForm.googleFormUrl) extLink.href = cfg.spmbForm.googleFormUrl;
     if (fallbackLink && cfg.spmbForm.googleFormUrl) fallbackLink.href = cfg.spmbForm.googleFormUrl;
-    if (confirmWaBtn) {
-      confirmWaBtn.href = buildWhatsAppUrl(
-        `Assalamu'alaikum Panitia SPMB ${cfg.identity.schoolName}, saya sudah mengisi formulir SPMB Tahun Ajaran ${cfg.identity.academicYear}. Mohon konfirmasi tahap berikutnya.`
-      );
-    }
 
     stepsRoot.innerHTML = sections
       .map((sec, idx) => {
@@ -1308,7 +1301,6 @@
         clearDraft();
         form.classList.add('hidden');
         if (progressNav) progressNav.classList.add('hidden');
-        if (bottomBar) bottomBar.classList.add('hidden');
         if (successMsg) {
           successMsg.textContent =
             cfg.spmbForm.confirmationMessage ||
@@ -1386,7 +1378,6 @@
         clearDraft();
         if (successState) successState.classList.add('hidden');
         if (progressNav) progressNav.classList.remove('hidden');
-        if (bottomBar) bottomBar.classList.remove('hidden');
         form.classList.remove('hidden');
         updateStepUI(true);
       });
@@ -1407,7 +1398,6 @@
     const checkboxes = $$('.doc-checkbox');
     const counterText = $('#docCounterText');
     const counterBar = $('#docCounterBar');
-    const gformConfirmWaBtn = $('#gformConfirmWaBtn');
     const gformDocsNote = $('#gformDocsNote');
     if (!checkboxes.length) return;
 
@@ -1425,15 +1415,6 @@
           checked.length > 0
             ? `${checked.length} dari ${total} syarat berkas sudah ditandai siap pada tab Jadwal & Syarat. Lengkapi formulir pendaftaran di bawah ini.`
             : `Isi seluruh data sesuai Kartu Keluarga (KK), Akta Kelahiran, dan Ijazah/Raport SD/MI. Pengiriman langsung masuk ke Google Forms resmi madrasah.`;
-      }
-      if (gformConfirmWaBtn) {
-        const docsLine =
-          checked.length > 0
-            ? `\n\nBerkas siap (${checked.length}/${total}):\n${checked.map((d) => `- [x] ${d}`).join('\n')}`
-            : '';
-        gformConfirmWaBtn.href = buildWhatsAppUrl(
-          `Assalamu'alaikum Panitia SPMB ${cfg.identity.schoolName}, saya sudah mengisi formulir SPMB Tahun Ajaran ${cfg.identity.academicYear}.${docsLine}\n\nMohon konfirmasi tahap berikutnya.`
-        );
       }
     }
 

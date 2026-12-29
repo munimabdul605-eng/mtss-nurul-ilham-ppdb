@@ -112,7 +112,7 @@
       const target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
-      const headerH = document.querySelector('.site-header')?.offsetHeight || 84;
+      const headerH = document.querySelector('.site-header')?.offsetHeight || 64;
       const offset =
         target.id === 'beranda'
           ? 0
@@ -394,8 +394,8 @@
     if (passGrid && passGrid.children.length) {
       const cards = Array.from(passGrid.children);
       const off = (c, axis) => {
-        const factorX = desk.matches ? 0.34 : 0.14;
-        const factorY = desk.matches ? 0.22 : 0.14;
+        const factorX = window.innerWidth >= 1200 ? 0.28 : desk.matches ? 0.16 : 0.12;
+        const factorY = desk.matches ? 0.2 : 0.14;
         if (axis === 'x') {
           return (c.offsetLeft + c.offsetWidth / 2 - passGrid.offsetWidth / 2) * factorX;
         }
@@ -422,6 +422,33 @@
           }
         }
       );
+    }
+
+    // Botanical leaves organic scroll sway (#mulai-spmb)
+    const ctaBand = document.getElementById('mulai-spmb');
+    const leftLeaf = ctaBand && ctaBand.querySelector('.mint-cta-leaf--left');
+    const rightLeaf = ctaBand && ctaBand.querySelector('.mint-cta-leaf--right');
+    if (ctaBand && (leftLeaf || rightLeaf)) {
+      const leafTrigger = {
+        trigger: ctaBand,
+        start: 'top 92%',
+        end: 'bottom 35%',
+        scrub: true
+      };
+      if (leftLeaf) {
+        gsap.fromTo(
+          leftLeaf,
+          { y: 16, rotation: -6, scale: 0.95 },
+          { y: 0, rotation: 2, scale: 1, ease: 'none', scrollTrigger: leafTrigger }
+        );
+      }
+      if (rightLeaf) {
+        gsap.fromTo(
+          rightLeaf,
+          { y: 16, rotation: 6, scale: 0.95 },
+          { y: 0, rotation: -2, scale: 1, ease: 'none', scrollTrigger: leafTrigger }
+        );
+      }
     }
 
     // --------------------------------------------------------------

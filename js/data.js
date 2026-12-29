@@ -87,7 +87,7 @@ window.SITE_CONFIG = {
     heroHeadlineLine1: 'MTSS Nurul Ilham',
     heroHeadlineLine2: 'Madrasah Tsanawiyah di Cikancung, Kab. Bandung.',
     heroSummary:
-      'Di bawah naungan Yayasan Bakti Bintang Raya, kami mendidik siswa melalui pelajaran umum, pembiasaan ibadah, dan pembinaan sikap sehari-hari.',
+      'Kami mendidik siswa melalui pelajaran umum, pembiasaan ibadah, dan pembinaan sikap sehari-hari agar siap melangkah ke jenjang berikutnya.',
     aboutTitle: 'Profil Madrasah',
     aboutParagraph:
       'MTSS Nurul Ilham adalah madrasah tsanawiyah di Desa Mandalasari, Cikancung, yang memadukan kurikulum Kementerian Agama dengan pembiasaan ibadah dan disiplin harian. Guru dan wali kelas mendampingi setiap siswa belajar dengan tertib agar siap melanjutkan ke jenjang berikutnya.',
@@ -281,9 +281,9 @@ window.SITE_CONFIG = {
   },
 
   stats: [
-    { category: 'Akreditasi', value: 'Akreditasi B', label: 'Terakreditasi resmi BAN-PDM', tabular: false },
-    { category: 'Nomor Pokok', value: '70009196', label: 'NPSN terdaftar Kemenag RI', tabular: true },
-    { category: 'Ekstrakurikuler', value: '4 Bidang', label: 'Tahfidz, Kaligrafi, Pramuka & Hadroh', tabular: false }
+    { category: 'Penerimaan', value: 'SD & MI', label: 'Terbuka bagi lulusan SD umum dan MI', tabular: false },
+    { category: 'Ekstrakurikuler', value: '4 Bidang', label: 'Tahfidz, Kaligrafi, Pramuka & Hadroh', tabular: false },
+    { category: 'Sekretariat', value: '07.00-11.50', label: 'Jam layanan informasi harian (WIB)', tabular: true }
   ],
 
   programs: [

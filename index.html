@@ -70,46 +70,42 @@
     <span class="scroll-progress__bar" id="scrollProgressBar"></span>
   </div>
 
-  <!-- 1. Floating Pill Header -->
-  <header class="site-header px-2.5 min-[360px]:px-3 sm:px-6">
-    <div class="nav-pill-shell max-w-[1180px] mx-auto px-2.5 min-[360px]:px-3.5 sm:px-5 h-[62px] flex items-center justify-between gap-2 sm:gap-3">
-      <a href="#beranda" class="flex items-center gap-2 sm:gap-2.5 min-w-0" aria-label="Beranda MTSS Nurul Ilham">
-        <div class="w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 flex items-center justify-center shrink-0">
-          <img
-            data-logo-img
-            src="assets/logo.png"
-            alt="Logo MTSS Nurul Ilham"
-            class="w-full h-full object-contain"
-          />
-          <svg
-            data-logo-fallback
-            viewBox="0 0 32 32"
-            fill="none"
-            class="w-5 h-5 hidden"
-            aria-hidden="true"
-            style="color: var(--ink);"
-          >
-            <path d="M16 4L27 11V24L16 28L5 24V11L16 4Z" stroke="currentColor" stroke-width="1.8" />
-            <path d="M16 9V28M16 14L22 10.5M16 14L10 10.5" stroke="currentColor" stroke-width="1.8" />
-          </svg>
-        </div>
-        <div class="leading-tight min-w-0">
-          <div class="text-[12px] min-[360px]:text-[13.5px] sm:text-[14.5px] font-extrabold tracking-[0.02em] truncate" style="color: var(--ink);">MTSS NURUL ILHAM</div>
-          <div class="hidden xl:block text-[10.5px] font-medium whitespace-nowrap" style="color: var(--ink-muted);">Yayasan Bakti Bintang Raya</div>
-        </div>
+  <!-- 1. Flush Transparent Glassmorphic Header (Logo Only) -->
+  <header class="site-header">
+    <div class="max-w-[1220px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="inline-flex items-center justify-center w-11 h-11 rounded-full shrink-0" aria-label="Beranda MTSS Nurul Ilham">
+        <img
+          data-logo-img
+          src="assets/logo.png"
+          alt="Logo MTSS Nurul Ilham"
+          width="40"
+          height="40"
+          class="w-10 h-10 object-contain"
+        />
+        <svg
+          data-logo-fallback
+          viewBox="0 0 32 32"
+          fill="none"
+          class="w-6 h-6 hidden"
+          aria-hidden="true"
+          style="color: var(--ink);"
+        >
+          <path d="M16 4L27 11V24L16 28L5 24V11L16 4Z" stroke="currentColor" stroke-width="1.8" />
+          <path d="M16 9V28M16 14L22 10.5M16 14L10 10.5" stroke="currentColor" stroke-width="1.8" />
+        </svg>
       </a>
 
       <!-- Center Desktop Navigation Links -->
       <nav aria-label="Utama" class="hidden lg:flex items-center gap-1">
-        <a href="#tentang" class="px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Profil</a>
-        <a href="#program" class="px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Ekstrakurikuler</a>
-        <a href="#galeri" class="px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Galeri</a>
-        <a href="#alur" class="px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Alur SPMB</a>
-        <a href="#kontak" class="px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Kontak</a>
+        <a href="#tentang" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Profil</a>
+        <a href="#program" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Ekstrakurikuler</a>
+        <a href="#galeri" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Galeri</a>
+        <a href="#alur" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Alur SPMB</a>
+        <a href="#kontak" class="px-3.5 py-2 rounded-full text-[13.5px] font-semibold whitespace-nowrap transition-opacity hover:opacity-65" style="color: var(--ink);">Kontak</a>
       </nav>
 
-      <!-- Right Pill Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
           data-theme-toggle
@@ -325,7 +321,7 @@
     <!-- 3. Rounded Photo Showcase Banner + 3 Floating White Feature Cards (#keunggulan) -->
     <section id="keunggulan" class="py-10 sm:py-14 lg:py-16 overflow-x-clip" style="background-color: var(--bg);">
       <div class="max-w-[1220px] mx-auto px-5 sm:px-8">
-        <div class="mint-showcase-banner px-5 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-6 sm:pb-8">
+        <div class="mint-showcase-banner px-5 sm:px-8 lg:px-12 pt-9 sm:pt-11 pb-6 sm:pb-7">
           <img
             id="showcaseBannerImg"
             src="assets/banner-kurikulum.jpg"
@@ -335,16 +331,16 @@
           />
           <div class="mint-showcase-scrim" aria-hidden="true"></div>
 
-          <div class="relative z-[2] text-center max-w-[660px] mx-auto mb-14 md:mb-32 lg:mb-44" data-reveal>
+          <div class="relative z-[2] text-center max-w-[660px] mx-auto mb-12 md:mb-40 lg:mb-44" data-reveal>
             <h2 class="section-heading text-white" style="color: #ffffff;">
               Belajar terpadu untuk bekal masa depan
             </h2>
-            <p class="showcase-sub mt-3 text-[14.5px] sm:text-[15.5px] leading-relaxed" style="color: rgba(255, 255, 255, 0.94);">
-              Mata pelajaran umum, pembiasaan ibadah harian, serta pendampingan wali kelas berjalan seimbang setiap hari di MTSS Nurul Ilham.
+            <p class="showcase-sub mt-2.5 text-[14.5px] sm:text-[15.5px] leading-relaxed" style="color: rgba(255, 255, 255, 0.94);">
+              Pelajaran umum, pembiasaan ibadah harian, dan pendampingan wali kelas berjalan seimbang setiap hari.
             </p>
           </div>
 
-          <div class="relative z-[2] grid grid-cols-1 md:grid-cols-3 gap-5 pass-grid">
+          <div class="relative z-[2] grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 pass-grid">
             <article class="showcase-float-card">
               <div>
                 <div class="mint-icon-chip" aria-hidden="true">
@@ -353,21 +349,17 @@
                     <path d="M5 12v6c0 1.5 3.1 3 7 3s7-1.5 7-3v-6" />
                   </svg>
                 </div>
-                <h3 class="text-[17.5px] font-extrabold tracking-[-0.02em] mt-3.5" style="color: var(--ink);">
+                <h3 class="text-[16.5px] lg:text-[17.5px] font-extrabold tracking-[-0.02em] mt-3" style="color: var(--ink);">
                   Kurikulum Umum &amp; Agama
                 </h3>
-                <p class="text-[13.5px] leading-relaxed mt-2" style="color: var(--ink-muted);">
-                  Pelajaran umum dan rumpun pendidikan agama Islam diajarkan seimbang sesuai standar Kementerian Agama RI.
+                <p class="text-[13px] lg:text-[13.5px] leading-relaxed mt-1.5" style="color: var(--ink-muted);">
+                  Pelajaran umum dan rumpun pendidikan agama Islam diajarkan seimbang sesuai standar Kemenag RI.
                 </p>
               </div>
-              <div class="mt-5">
-                <a href="#tentang" class="pill-btn pill-btn--dark pill-btn--sm">
-                  <span>Selengkapnya</span>
-                  <span class="pill-btn__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="w-3.5 h-3.5">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
+              <div class="mt-3.5">
+                <a href="#tentang" class="inline-flex items-center gap-1.5 min-h-11 text-[13px] font-bold underline underline-offset-4 transition-opacity hover:opacity-70" style="color: var(--lime-text);">
+                  <span>Lihat Profil Madrasah</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
             </article>
@@ -380,21 +372,17 @@
                     <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H12v16h7.5a2.5 2.5 0 0 1 2.5 2V6.5z" />
                   </svg>
                 </div>
-                <h3 class="text-[17.5px] font-extrabold tracking-[-0.02em] mt-3.5" style="color: var(--ink);">
+                <h3 class="text-[16.5px] lg:text-[17.5px] font-extrabold tracking-[-0.02em] mt-3" style="color: var(--ink);">
                   Pembiasaan Ibadah
                 </h3>
-                <p class="text-[13.5px] leading-relaxed mt-2" style="color: var(--ink-muted);">
-                  Siswa dibiasakan shalat berjamaah, tadarus pagi, dan menjaga sikap disiplin melalui kegiatan rutin di madrasah.
+                <p class="text-[13px] lg:text-[13.5px] leading-relaxed mt-1.5" style="color: var(--ink-muted);">
+                  Siswa dibiasakan shalat berjamaah, tadarus pagi, dan menjaga sikap disiplin setiap hari.
                 </p>
               </div>
-              <div class="mt-5">
-                <a href="#program" class="pill-btn pill-btn--dark pill-btn--sm">
-                  <span>Selengkapnya</span>
-                  <span class="pill-btn__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="w-3.5 h-3.5">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
+              <div class="mt-3.5">
+                <a href="#program" class="inline-flex items-center gap-1.5 min-h-11 text-[13px] font-bold underline underline-offset-4 transition-opacity hover:opacity-70" style="color: var(--lime-text);">
+                  <span>Lihat Ekstrakurikuler</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
             </article>
@@ -408,21 +396,17 @@
                     <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
                   </svg>
                 </div>
-                <h3 class="text-[17.5px] font-extrabold tracking-[-0.02em] mt-3.5" style="color: var(--ink);">
+                <h3 class="text-[16.5px] lg:text-[17.5px] font-extrabold tracking-[-0.02em] mt-3" style="color: var(--ink);">
                   Lomba &amp; Wali Kelas
                 </h3>
-                <p class="text-[13.5px] leading-relaxed mt-2" style="color: var(--ink-muted);">
-                  Pendampingan belajar langsung oleh wali kelas dan pembinaan siswa berprestasi untuk ajang Olimpiade Madrasah (OMI).
+                <p class="text-[13px] lg:text-[13.5px] leading-relaxed mt-1.5" style="color: var(--ink-muted);">
+                  Pendampingan belajar wali kelas serta pembinaan siswa untuk ajang Olimpiade Madrasah (OMI).
                 </p>
               </div>
-              <div class="mt-5">
-                <a href="#alur" class="pill-btn pill-btn--dark pill-btn--sm">
-                  <span>Selengkapnya</span>
-                  <span class="pill-btn__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="w-3.5 h-3.5">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
+              <div class="mt-3.5">
+                <a href="#alur" class="inline-flex items-center gap-1.5 min-h-11 text-[13px] font-bold underline underline-offset-4 transition-opacity hover:opacity-70" style="color: var(--lime-text);">
+                  <span>Lihat Alur SPMB</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
             </article>
@@ -432,14 +416,16 @@
     </section>
 
     <!-- 4. Botanical White CTA Band (#mulai-spmb) -->
-    <section id="mulai-spmb" class="mint-cta-band py-10 sm:py-14">
-      <svg class="mint-cta-leaf mint-cta-leaf--left" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-        <path d="M0,180 C25,110 75,35 165,20 C145,95 95,148 0,180 Z" fill="currentColor" />
-        <path d="M35,180 C85,130 140,105 215,112 C180,152 115,175 35,180 Z" fill="currentColor" opacity="0.7" />
+    <section id="mulai-spmb" class="mint-cta-band pt-12 pb-28 sm:py-16">
+      <svg class="mint-cta-leaf mint-cta-leaf--left" viewBox="0 0 240 200" fill="none" aria-hidden="true">
+        <path d="M24 200 C40 132 76 74 132 34 C116 96 84 152 38 200 Z" fill="currentColor" />
+        <path d="M54 200 C88 150 136 112 204 94 C168 144 122 180 68 200 Z" fill="currentColor" opacity="0.72" />
+        <path d="M10 200 C18 156 38 118 68 92 C58 134 42 170 22 200 Z" fill="currentColor" opacity="0.55" />
       </svg>
-      <svg class="mint-cta-leaf mint-cta-leaf--right" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-        <path d="M0,180 C25,110 75,35 165,20 C145,95 95,148 0,180 Z" fill="currentColor" />
-        <path d="M35,180 C85,130 140,105 215,112 C180,152 115,175 35,180 Z" fill="currentColor" opacity="0.7" />
+      <svg class="mint-cta-leaf mint-cta-leaf--right" viewBox="0 0 240 200" fill="none" aria-hidden="true">
+        <path d="M216 200 C200 132 164 74 108 34 C124 96 156 152 202 200 Z" fill="currentColor" />
+        <path d="M186 200 C152 150 104 112 36 94 C72 144 118 180 172 200 Z" fill="currentColor" opacity="0.72" />
+        <path d="M230 200 C222 156 202 118 172 92 C182 134 198 170 218 200 Z" fill="currentColor" opacity="0.55" />
       </svg>
 
       <div class="max-w-[720px] mx-auto px-5 sm:px-8 text-center relative z-[1]" data-reveal>
@@ -462,9 +448,9 @@
       </div>
     </section>
 
-    <!-- 5. Profil Madrasah (Asymmetric Copy + Word Illumination + Symmetrical 2-Photo Pair) -->
-    <section id="tentang" class="py-12 sm:py-16 lg:py-20" style="background-color: var(--bg);">
-      <div class="max-w-[1220px] mx-auto px-5 sm:px-8 pt-8 hairline-t">
+    <!-- 5. Profil Madrasah (Editorial Statement) -->
+    <section id="tentang" class="pt-0 pb-12 sm:pb-16 lg:pb-20" style="background-color: var(--bg);">
+      <div class="max-w-[1220px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 hairline-t">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div class="lg:col-span-4" data-reveal>
             <h2 id="aboutTitle" class="section-heading">
@@ -482,39 +468,6 @@
               style="color: var(--ink);"
             ></p>
           </div>
-        </div>
-
-        <!-- Symmetrical 2-Column Photo Pair (Parallax Preserved) -->
-        <div class="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <figure class="m-0" data-reveal>
-            <div class="aspect-[4/3] rounded-[24px] overflow-hidden hairline-all" style="background-color: var(--surface-muted);">
-              <img
-                src="assets/kebersamaan-santri.jpg"
-                alt="Pimpinan, dewan guru, dan siswa di halaman depan gedung MTSS Nurul Ilham"
-                data-parallax="0.06"
-                class="w-full h-full object-cover object-[center_55%]"
-              />
-            </div>
-            <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-[13.5px]">
-              <strong class="font-bold" style="color: var(--ink);">Foto Bersama</strong>
-              <span class="font-semibold" style="color: var(--lime-text);">Pimpinan, guru &amp; siswa di halaman madrasah</span>
-            </figcaption>
-          </figure>
-
-          <figure class="m-0" data-reveal>
-            <div class="aspect-[4/3] rounded-[24px] overflow-hidden hairline-all" style="background-color: var(--surface-muted);">
-              <img
-                src="assets/wisuda-siswa.jpg"
-                alt="Wisuda dan pelepasan siswa kelas IX MTSS Nurul Ilham"
-                data-parallax="0.06"
-                class="w-full h-full object-cover object-[center_48%]"
-              />
-            </div>
-            <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-[13.5px]">
-              <strong class="font-bold" style="color: var(--ink);">Wisuda Kelas IX</strong>
-              <span class="font-semibold" style="color: var(--lime-text);">Pelepasan lulusan MTSS Nurul Ilham</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -584,38 +537,17 @@
               </p>
               <div class="flex items-center gap-3 pt-1">
                 <span id="galCounter" class="text-[13px] font-bold tabular-nums px-3.5 py-1 rounded-full" style="background-color: var(--lime); color: var(--lime-ink);">
-                  01 / 07
+                  01 / 05
                 </span>
                 <span class="text-[13px] font-semibold" style="color: var(--ink-muted);">Gulir ke bawah &rarr;</span>
               </div>
             </div>
 
-            <figure class="shot shot-landscape">
-              <div class="shot-frame"><img src="assets/gedung-nurul-ilham.jpg" alt="Gedung utama MTSS Nurul Ilham Cikancung" loading="eager" class="object-[center_40%]" /></div>
-              <figcaption>
-                <div class="shot-cap-main"><strong>Gedung Madrasah</strong><time class="tabular-nums">2026</time></div>
-                <span class="shot-cap-loc">Desa Mandalasari</span>
-              </figcaption>
-            </figure>
-            <figure class="shot shot-landscape">
-              <div class="shot-frame"><img src="assets/kebersamaan-santri.jpg" alt="Pimpinan, guru, dan siswa MTSS Nurul Ilham" loading="eager" class="object-[center_55%]" /></div>
-              <figcaption>
-                <div class="shot-cap-main"><strong>Foto Bersama</strong><time class="tabular-nums">2026</time></div>
-                <span class="shot-cap-loc">Halaman Madrasah</span>
-              </figcaption>
-            </figure>
             <figure class="shot shot-portrait">
               <div class="shot-frame"><img src="assets/prestasi-omi.jpg" alt="Siswa dan pembina MTSS Nurul Ilham di Olimpiade Madrasah Indonesia" loading="eager" class="object-[center_20%]" /></div>
               <figcaption>
                 <div class="shot-cap-main"><strong>Olimpiade Madrasah (OMI)</strong><time class="tabular-nums">2026</time></div>
                 <span class="shot-cap-loc">Kompetisi Kemenag</span>
-              </figcaption>
-            </figure>
-            <figure class="shot shot-landscape">
-              <div class="shot-frame"><img src="assets/wisuda-siswa.jpg" alt="Wisuda dan pelepasan siswa MTSS Nurul Ilham" loading="eager" class="object-[center_48%]" /></div>
-              <figcaption>
-                <div class="shot-cap-main"><strong>Wisuda Kelas IX</strong><time class="tabular-nums">TA 2025/2026</time></div>
-                <span class="shot-cap-loc">Pelepasan Lulusan</span>
               </figcaption>
             </figure>
             <figure class="shot shot-landscape">
@@ -626,17 +558,24 @@
               </figcaption>
             </figure>
             <figure class="shot shot-landscape">
-              <div class="shot-frame"><img src="assets/upacara-bendera.jpg" alt="Upacara bendera siswa MTSS Nurul Ilham di halaman madrasah" loading="eager" class="object-center" /></div>
-              <figcaption>
-                <div class="shot-cap-main"><strong>Upacara Bendera</strong><time class="tabular-nums">Pekanan</time></div>
-                <span class="shot-cap-loc">Lapangan Madrasah</span>
-              </figcaption>
-            </figure>
-            <figure class="shot shot-landscape">
               <div class="shot-frame"><img src="assets/program-pramuka.jpg" alt="Kegiatan Pramuka dan pembinaan kedisiplinan bersama TNI" loading="eager" class="object-[center_50%]" /></div>
               <figcaption>
                 <div class="shot-cap-main"><strong>Pramuka &amp; Disiplin</strong><time class="tabular-nums">Pekanan</time></div>
                 <span class="shot-cap-loc">Bersama TNI</span>
+              </figcaption>
+            </figure>
+            <figure class="shot shot-landscape">
+              <div class="shot-frame"><img src="assets/kebersamaan-santri.jpg" alt="Pimpinan, guru, dan siswa MTSS Nurul Ilham" loading="eager" class="object-[center_55%]" /></div>
+              <figcaption>
+                <div class="shot-cap-main"><strong>Foto Bersama</strong><time class="tabular-nums">2026</time></div>
+                <span class="shot-cap-loc">Halaman Madrasah</span>
+              </figcaption>
+            </figure>
+            <figure class="shot shot-landscape">
+              <div class="shot-frame"><img src="assets/wisuda-siswa.jpg" alt="Wisuda dan pelepasan siswa MTSS Nurul Ilham" loading="eager" class="object-[center_48%]" /></div>
+              <figcaption>
+                <div class="shot-cap-main"><strong>Wisuda Kelas IX</strong><time class="tabular-nums">TA 2025/2026</time></div>
+                <span class="shot-cap-loc">Pelepasan Lulusan</span>
               </figcaption>
             </figure>
           </div>
@@ -654,7 +593,7 @@
     <section id="alur" class="py-14 sm:py-16 lg:py-20" style="background-color: var(--bg);">
       <div class="max-w-[1220px] mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="lg:col-span-5 lg:sticky lg:top-20">
             <h2 class="section-heading">
               Alur SPMB 2026/2027
             </h2>
@@ -910,23 +849,6 @@
                   Isi Pendaftaran Baru
                 </button>
               </div>
-            </div>
-
-            <!-- Subtle Confirmation Bar -->
-            <div id="spmbBottomBar" class="mt-6 pt-5 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p class="text-sm" style="color: var(--ink-muted);">
-                Setelah mengirim formulir, konfirmasikan pendaftaran kepada panitia SPMB (085860069318).
-              </p>
-              <a
-                id="gformConfirmWaBtn"
-                href="https://wa.me/6285860069318"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="min-h-11 px-5 rounded-full inline-flex items-center justify-center text-[13px] font-bold hairline-all transition-opacity hover:opacity-75 whitespace-nowrap shrink-0"
-                style="background-color: var(--surface); color: var(--ink);"
-              >
-                Konfirmasi ke Panitia
-              </a>
             </div>
           </div>
         </div>
