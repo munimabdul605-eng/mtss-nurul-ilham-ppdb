@@ -411,36 +411,51 @@ html[data-theme="dark"] .pill-btn--dark .pill-btn__icon {
 .school-hero-media {
   position: relative;
   overflow: hidden;
+  border-radius: 28px 28px 0 0;
   background-color: transparent;
   aspect-ratio: 5 / 4;
   max-height: 460px;
   width: 100%;
-  /* Soft dual-axis alpha mask so all four seams melt smoothly into the wavy hero backdrop */
-  mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 7%, #000 18%, #000 84%, rgba(0, 0, 0, 0.45) 94%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 18%, #000 76%, rgba(0, 0, 0, 0.32) 91%, transparent 100%);
-  mask-composite: intersect;
+  /* Mobile & tablet: crisp top & side framing with seamless bottom fade into hero ground */
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.72) 76%,
+    rgba(0, 0, 0, 0.25) 90%,
+    transparent 100%
+  );
 }
 
-@media (min-width: 1024px) {
-  .school-hero-media {
-    /* Slightly deeper left & bottom blend on desktop so photo emerges dynamically beside hero copy */
-    mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.28) 9%, #000 24%, #000 84%, rgba(0, 0, 0, 0.42) 94%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 7%, #000 18%, #000 76%, rgba(0, 0, 0, 0.3) 91%, transparent 100%);
-  }
-}
-
-/* Subtle oklab atmospheric edge tint wrapping hero background tone into the photo perimeter */
+/* Subtle oklab atmospheric tint only along faded seam(s) */
 .school-hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    linear-gradient(to top var(--in-oklab), color-mix(in oklab, var(--hero-bg) 42%, transparent) 0%, transparent 32%),
-    linear-gradient(to right var(--in-oklab), color-mix(in oklab, var(--hero-bg) 34%, transparent) 0%, transparent 26%);
+  background: linear-gradient(
+    to top var(--in-oklab),
+    color-mix(in oklab, var(--hero-bg) 52%, transparent) 0%,
+    transparent 36%
+  );
+}
+
+@media (min-width: 1024px) {
+  .school-hero-media {
+    /* Desktop: crisp top & right edges with sculpted curve; melt only left (toward copy) & bottom */
+    border-radius: 0 32px 0 0;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.22) 8%, rgba(0, 0, 0, 0.76) 20%, #000 32%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.72) 79%, rgba(0, 0, 0, 0.24) 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .school-hero-media::after {
+    background:
+      linear-gradient(to top var(--in-oklab), color-mix(in oklab, var(--hero-bg) 46%, transparent) 0%, transparent 34%),
+      linear-gradient(to right var(--in-oklab), color-mix(in oklab, var(--hero-bg) 40%, transparent) 0%, transparent 30%);
+  }
 }
 
 .school-hero-img {
