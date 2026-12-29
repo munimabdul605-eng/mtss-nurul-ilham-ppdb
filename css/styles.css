@@ -229,25 +229,33 @@ p {
 }
 
 /* ==========================================================================
-   Flush Transparent Glassmorphic Header
+   Floating Transparent Glassmorphic Header Pill
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.56);
-  border-bottom: 1px solid rgba(12, 18, 11, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  transition: background-color 280ms ease, border-color 280ms ease;
+  padding-top: 0.625rem;
+  pointer-events: none;
 }
 
-html[data-theme="dark"] .site-header {
-  background-color: rgba(11, 18, 10, 0.62);
-  border-bottom-color: rgba(243, 248, 241, 0.12);
-  box-shadow: inset 0 1px 0 rgba(243, 248, 241, 0.06);
+/* Single glassmorphic surface on .nav-pill-shell only (avoid nested backdrop-filter in Chromium) */
+.nav-pill-shell {
+  pointer-events: auto;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(12, 18, 11, 0.1);
+  box-shadow: 0 12px 32px rgba(12, 18, 11, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+html[data-theme="dark"] .nav-pill-shell {
+  background-color: rgba(14, 22, 13, 0.64);
+  border-color: rgba(243, 248, 241, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(243, 248, 241, 0.08);
 }
 
 /* ==========================================================================
@@ -375,8 +383,8 @@ html[data-theme="dark"] .pill-btn--dark .pill-btn__icon {
 .mint-hero {
   position: relative;
   background-color: var(--hero-bg);
-  margin-top: -64px;
-  padding-top: 96px;
+  margin-top: -72px;
+  padding-top: 104px;
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
   overflow-x: clip;
   transition: background-color 280ms ease;
@@ -402,14 +410,37 @@ html[data-theme="dark"] .pill-btn--dark .pill-btn__icon {
 
 .school-hero-media {
   position: relative;
-  border-radius: 26px;
   overflow: hidden;
-  border: 1px solid rgba(12, 18, 11, 0.08);
-  background-color: var(--surface-muted);
+  background-color: transparent;
   aspect-ratio: 5 / 4;
   max-height: 460px;
   width: 100%;
-  box-shadow: var(--shadow-soft);
+  /* Soft dual-axis alpha mask so all four seams melt smoothly into the wavy hero backdrop */
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 7%, #000 18%, #000 84%, rgba(0, 0, 0, 0.45) 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 18%, #000 76%, rgba(0, 0, 0, 0.32) 91%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .school-hero-media {
+    /* Slightly deeper left & bottom blend on desktop so photo emerges dynamically beside hero copy */
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.28) 9%, #000 24%, #000 84%, rgba(0, 0, 0, 0.42) 94%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 7%, #000 18%, #000 76%, rgba(0, 0, 0, 0.3) 91%, transparent 100%);
+  }
+}
+
+/* Subtle oklab atmospheric edge tint wrapping hero background tone into the photo perimeter */
+.school-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top var(--in-oklab), color-mix(in oklab, var(--hero-bg) 42%, transparent) 0%, transparent 32%),
+    linear-gradient(to right var(--in-oklab), color-mix(in oklab, var(--hero-bg) 34%, transparent) 0%, transparent 26%);
 }
 
 .school-hero-img {
@@ -696,10 +727,10 @@ html.motion:not(.motion-fallback) [data-light] {
 
 html.motion:not(.motion-fallback) .hscroll-stage {
   position: sticky;
-  top: 64px;
+  top: 78px;
   height: auto;
   min-height: 0;
-  max-height: calc(100svh - 64px);
+  max-height: calc(100svh - 78px);
   padding-top: clamp(2rem, 4svh, 3rem);
   padding-bottom: clamp(1.75rem, 3.5svh, 2.75rem);
   display: flex;

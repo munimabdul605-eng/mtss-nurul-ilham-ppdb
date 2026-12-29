@@ -949,8 +949,9 @@
           if (numEl) numEl.textContent = isDone ? '✓' : String(idx + 1);
         });
         const activePill = $(`[data-step-jump="${currentStep}"]`, stepNav);
-        if (activePill && typeof activePill.scrollIntoView === 'function') {
-          activePill.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' });
+        if (activePill && focusHeading) {
+          const targetLeft = activePill.offsetLeft - (stepNav.clientWidth - activePill.clientWidth) / 2;
+          stepNav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'auto' });
         }
       }
 

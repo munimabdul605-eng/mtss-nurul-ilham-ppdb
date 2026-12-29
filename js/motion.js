@@ -112,7 +112,7 @@
       const target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
-      const headerH = document.querySelector('.site-header')?.offsetHeight || 64;
+      const headerH = document.querySelector('.site-header')?.offsetHeight || 78;
       const offset =
         target.id === 'beranda'
           ? 0
