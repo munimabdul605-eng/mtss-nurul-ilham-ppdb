@@ -1561,41 +1561,85 @@ html[data-theme="dark"] .spmb-select {
   overflow: hidden;
 }
 
-.accordion-plus {
+.accordion-plus svg {
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.accordion-item[data-open="true"] .accordion-plus {
+.accordion-item[data-open="true"] .accordion-plus svg {
   transform: rotate(45deg);
 }
 
-/* Deep Botanical Dark Footer & Scrubbed Wordmark */
+/* Botanical Hero-Matched Footer & Deep-Gradient Scrubbed Wordmark */
 .mint-footer-shell {
   position: relative;
-  background-color: #0b120a;
-  background-image:
-    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(148, 245, 100, 0.14), transparent 70%),
-    linear-gradient(180deg, #101b0e 0%, #091008 100%);
-  color: #f3f8f1;
-  border: 1px solid rgba(243, 248, 241, 0.1);
+  background-color: var(--hero-bg);
+  color: var(--ink);
+  border: 1px solid rgba(12, 18, 11, 0.1);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+html[data-theme="dark"] .mint-footer-shell {
+  border-color: rgba(243, 248, 241, 0.12);
+}
+
+.mint-footer-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mint-footer-waves path {
+  fill: var(--hero-wave);
+  transition: fill 280ms ease;
+}
+
+.footer-divider {
+  border-bottom: 1px solid rgba(12, 18, 11, 0.12);
+}
+
+html[data-theme="dark"] .footer-divider {
+  border-bottom-color: rgba(243, 248, 241, 0.12);
+}
+
+.footer-link {
+  color: var(--ink-muted);
+  font-weight: 500;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.footer-link:hover {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .footer-link:hover {
+  color: var(--lime);
 }
 
 .footer-wordmark-wrap {
   container-type: inline-size;
   overflow: hidden;
-  padding-top: 1.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 1.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .footer-wordmark {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.1rem, 11.4cqi, 9.4rem);
-  line-height: 0.92;
+  font-size: clamp(2.1rem, 11.2cqi, 9.2rem);
+  line-height: 0.96;
   letter-spacing: -0.03em;
   font-weight: 800;
-  color: #f3f8f1;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.16) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.16) 100%);
+  color: var(--ink);
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.68) 28%,
+    rgba(0, 0, 0, 0.22) 60%,
+    rgba(0, 0, 0, 0.04) 86%,
+    transparent 98%
+  );
   white-space: nowrap;
   user-select: none;
   will-change: transform;
