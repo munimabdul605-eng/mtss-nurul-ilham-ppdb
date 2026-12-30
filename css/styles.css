@@ -397,6 +397,7 @@ html[data-theme="dark"] .pill-btn--dark .pill-btn__icon {
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
 }
 
 .mint-hero-waves path {
@@ -496,6 +497,18 @@ html[data-theme="dark"] .hero-meta-strip {
 /* ==========================================================================
    Rounded Showcase Photo Banner + 3 Floating White Cards (#keunggulan)
    ========================================================================== */
+.keunggulan-section {
+  position: relative;
+  background: linear-gradient(
+    to bottom var(--in-oklab),
+    var(--hero-bg) 0%,
+    var(--hero-bg) calc(100% - 140px),
+    color-mix(in oklab, var(--hero-bg) 50%, var(--bg)) calc(100% - 64px),
+    var(--bg) 100%
+  );
+  transition: background-color 280ms ease;
+}
+
 .mint-showcase-banner {
   position: relative;
   border-radius: 28px;
