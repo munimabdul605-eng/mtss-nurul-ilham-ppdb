@@ -448,40 +448,129 @@
     });
 
     // --------------------------------------------------------------
-    // 5. DARK PANEL CONVERGING GRID (#keunggulan .pass-grid)
+    // 5. 4-CARD UNFOLDING DECK (#keunggulan: backdrop opens -> text reveals -> 3 cards cascade)
     // --------------------------------------------------------------
-    const passGrid = document.querySelector('#keunggulan .pass-grid');
-    if (passGrid && passGrid.children.length) {
+    const showcaseBanner = document.querySelector('#keunggulan .mint-showcase-banner');
+    const showcaseBackdrop = showcaseBanner && showcaseBanner.querySelector('.mint-showcase-backdrop');
+    const showcasePhoto = showcaseBanner && document.getElementById('showcaseBannerImg');
+    const showcaseHead = showcaseBanner && showcaseBanner.querySelector('.mint-showcase-head');
+    const passGrid = showcaseBanner && showcaseBanner.querySelector('.pass-grid');
+
+    if (showcaseBanner && showcaseBackdrop && showcaseHead && passGrid && passGrid.children.length) {
       const cards = Array.from(passGrid.children);
-      const off = (c, axis) => {
-        const factorX = window.innerWidth >= 1200 ? 0.28 : desk.matches ? 0.16 : 0.12;
-        const factorY = desk.matches ? 0.2 : 0.14;
-        if (axis === 'x') {
-          return (c.offsetLeft + c.offsetWidth / 2 - passGrid.offsetWidth / 2) * factorX;
+
+      // Accumulate layout offsets ignoring CSS transforms so Scrub calculations stay pure
+      const getRelRect = (el, ancestor) => {
+        let left = 0;
+        let top = 0;
+        let cur = el;
+        while (cur && cur !== ancestor) {
+          left += cur.offsetLeft || 0;
+          top += cur.offsetTop || 0;
+          cur = cur.offsetParent;
         }
-        return (c.offsetTop + c.offsetHeight / 2 - passGrid.offsetHeight / 2) * factorY + 36;
+        return { left, top, width: el.offsetWidth, height: el.offsetHeight };
       };
-      gsap.fromTo(
-        cards,
-        {
-          x: (_, c) => off(c, 'x'),
-          y: (_, c) => off(c, 'y'),
-          rotation: (_, c) => off(c, 'x') / 38
-        },
-        {
-          x: 0,
-          y: 0,
-          rotation: 0,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: passGrid,
-            start: 'top 92%',
-            end: 'top 34%',
-            scrub: true,
-            invalidateOnRefresh: true
-          }
+
+      const getDeckLayout = () => {
+        const bw = showcaseBanner.offsetWidth;
+        const bh = showcaseBanner.offsetHeight;
+        const ref = getRelRect(cards[0], showcaseBanner);
+        const deckTop = window.innerWidth >= 768 ? 48 : 34;
+        const deckLeft = (bw - ref.width) / 2;
+
+        // Bottom-aligned deck so every peeking card + 4th backdrop card reads cleanly on all viewports
+        const cardPositions = cards.map((card, i) => {
+          const r = getRelRect(card, showcaseBanner);
+          const targetBottom = deckTop + ref.height + i * 18;
+          return {
+            x: deckLeft + (ref.width - r.width) / 2 - r.left,
+            y: targetBottom - (r.top + r.height),
+            scale: 1 - i * 0.05,
+            rotation: [-1.4, 0.8, 1.8][i] || 0
+          };
+        });
+
+        const bgScale = 0.85;
+        const bgBottom = deckTop + ref.height + 56;
+        const bgTop = Math.max(0, bgBottom - ref.height * bgScale);
+        const insTop = Math.round(bgTop);
+        const insBottom = Math.max(0, Math.round(bh - bgBottom));
+        const insSide = Math.max(0, Math.round((bw - ref.width * bgScale) / 2));
+
+        return {
+          cards: cardPositions,
+          bgClipClosed: `inset(${insTop}px ${insSide}px ${insBottom}px ${insSide}px round 22px)`
+        };
+      };
+
+      const getStart = () => {
+        const bannerDocTop = showcaseBanner.getBoundingClientRect().top + window.scrollY;
+        const ratio = Math.min(0.56, Math.max(0.30, (bannerDocTop - 24) / window.innerHeight));
+        return `top ${Math.round(ratio * 100)}%`;
+      };
+
+      const getEnd = () => {
+        const bannerDocTop = showcaseBanner.getBoundingClientRect().top + window.scrollY;
+        const startRatio = Math.min(0.56, Math.max(0.30, (bannerDocTop - 24) / window.innerHeight));
+        const endRatio = window.innerWidth >= 768 ? 0.10 : 0.12;
+        if ((startRatio - endRatio) * window.innerHeight < 360) {
+          return '+=420';
         }
+        return `top ${Math.round(endRatio * 100)}%`;
+      };
+
+      const deckTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: showcaseBanner,
+          start: getStart,
+          end: getEnd,
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      });
+
+      // Step 1: 4th bottom backdrop card expands smoothly to full showcase width & height
+      deckTl.fromTo(
+        showcaseBackdrop,
+        { clipPath: () => getDeckLayout().bgClipClosed },
+        { clipPath: 'inset(0px 0px 0px 0px round 28px)', duration: 0.44, ease: 'power2.out' },
+        0
       );
+
+      if (showcasePhoto) {
+        deckTl.fromTo(showcasePhoto, { scale: 1.12 }, { scale: 1, duration: 0.44, ease: 'power2.out' }, 0);
+      }
+
+      // Step 2: Heading & subtitle fade up cleanly inside the opened canvas
+      deckTl.fromTo(
+        showcaseHead,
+        { opacity: 0, y: 26, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
+        0.22
+      );
+
+      // Step 3: Cards 1..3 cascade down and fan outward into their final slots
+      cards.forEach((card, i) => {
+        deckTl.fromTo(
+          card,
+          {
+            x: () => getDeckLayout().cards[i].x,
+            y: () => getDeckLayout().cards[i].y,
+            scale: () => getDeckLayout().cards[i].scale,
+            rotation: () => getDeckLayout().cards[i].rotation
+          },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            duration: 0.56,
+            ease: 'power2.out'
+          },
+          0.28 + i * 0.08
+        );
+      });
     }
 
     // Botanical leaves organic scroll sway (#mulai-spmb)
