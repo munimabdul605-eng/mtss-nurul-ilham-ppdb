@@ -461,49 +461,101 @@
   }
 
   /* ------------------------------------------------------------------
-     Segmented Tabs (Formulir SPMB / Jadwal & Syarat)
+     Segmented Toggle Pages (Syarat & Jadwal / Formulir SPMB)
   ------------------------------------------------------------------ */
   function initTabs() {
     const tabBtns = $$('[data-tab-target]');
     const panels = $$('[data-tab-panel]');
     if (!tabBtns.length || !panels.length) return;
 
-    function activateTab(targetId, focusBtn = false) {
+    const supportsUntilFound = 'onbeforematch' in HTMLElement.prototype;
+    if (supportsUntilFound) {
+      document.documentElement.classList.add('supports-until-found');
+    } else {
+      panels.forEach((panel) => {
+        if (panel.hasAttribute('hidden')) panel.hidden = true;
+      });
+    }
+
+    function activateTab(targetId, { focusBtn = false, scrollToSection = false, animate = true } = {}) {
       tabBtns.forEach((btn) => {
         const active = btn.dataset.tabTarget === targetId;
         btn.setAttribute('aria-selected', String(active));
-        if (active && focusBtn) btn.focus();
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active && focusBtn) {
+          btn.focus({ preventScroll: scrollToSection });
+        }
       });
+
       panels.forEach((panel) => {
         const active = panel.dataset.tabPanel === targetId;
-        panel.classList.toggle('hidden', !active);
+        if (active) {
+          panel.removeAttribute('hidden');
+          if (animate) {
+            panel.classList.remove('is-tab-entering');
+            void panel.offsetWidth;
+            panel.classList.add('is-tab-entering');
+            clearTimeout(panel._tabAnimTimer);
+            panel._tabAnimTimer = setTimeout(() => panel.classList.remove('is-tab-entering'), 260);
+          }
+        } else {
+          panel.classList.remove('is-tab-entering');
+          panel.hidden = supportsUntilFound ? 'until-found' : true;
+        }
       });
+
+      if (scrollToSection) {
+        const spmb = $('#spmb');
+        if (spmb) {
+          const headerH = $('.site-header')?.offsetHeight || 78;
+          const rectTop = spmb.getBoundingClientRect().top;
+          if (rectTop < headerH + 8) {
+            const top = Math.max(0, Math.round(rectTop + window.scrollY - headerH - 10));
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }
+      }
+
       if (window.ScrollTrigger) {
-        setTimeout(() => window.ScrollTrigger.refresh(), 80);
+        requestAnimationFrame(() => {
+          window.ScrollTrigger.refresh();
+          setTimeout(() => window.ScrollTrigger.refresh(), 80);
+        });
       }
     }
 
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => activateTab(btn.dataset.tabTarget));
       btn.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const idx = tabBtns.indexOf(btn);
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabBtns.length - 1;
+        if (nextIdx >= 0) {
           e.preventDefault();
-          const idx = tabBtns.indexOf(btn);
-          const nextIdx =
-            e.key === 'ArrowRight'
-              ? (idx + 1) % tabBtns.length
-              : (idx - 1 + tabBtns.length) % tabBtns.length;
-          activateTab(tabBtns[nextIdx].dataset.tabTarget, true);
+          activateTab(tabBtns[nextIdx].dataset.tabTarget, { focusBtn: true });
         }
       });
     });
 
+    panels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        activateTab(panel.dataset.tabPanel, { animate: false });
+      });
+    });
+
     $$('[data-open-form-tab]').forEach((el) => {
-      el.addEventListener('click', () => activateTab('formulir'));
+      el.addEventListener('click', () =>
+        activateTab('formulir', { focusBtn: true, scrollToSection: true })
+      );
     });
 
     $$('[data-switch-tab]').forEach((el) => {
-      el.addEventListener('click', () => activateTab(el.dataset.switchTab));
+      el.addEventListener('click', () =>
+        activateTab(el.dataset.switchTab, { focusBtn: false, scrollToSection: true })
+      );
     });
   }
 
@@ -1355,7 +1407,7 @@
       if (gformDocsNote) {
         gformDocsNote.textContent =
           checked.length > 0
-            ? `${checked.length} dari ${total} syarat berkas sudah ditandai siap pada tab Jadwal & Syarat. Lengkapi formulir pendaftaran di bawah ini.`
+            ? `${checked.length} dari ${total} syarat berkas sudah ditandai siap pada tab Syarat & Jadwal. Lengkapi formulir pendaftaran di bawah ini.`
             : `Isi seluruh data sesuai Kartu Keluarga (KK), Akta Kelahiran, dan Ijazah/Raport SD/MI. Pengiriman langsung masuk ke Google Forms resmi madrasah.`;
       }
     }
