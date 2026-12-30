@@ -441,6 +441,8 @@
       trackId: 'galTrack',
       fillId: 'galProgressFill',
       counterId: 'galCounter',
+      prevId: 'galPrev',
+      nextId: 'galNext',
       itemSelector: '.shot',
       imgSelector: '.shot-frame img'
     });

@@ -60,7 +60,7 @@
   </script>
 
   <!-- Custom Botanical Mint-Lime Styles & Dual Mode Tokens -->
-  <link rel="stylesheet" href="css/styles.css?v=20261230f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230g" />
 </head>
 <body class="font-sans antialiased">
   <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
@@ -502,26 +502,47 @@
       </div>
     </section>
 
-    <!-- 7. Galeri Kegiatan (Pinned Horizontal Scroll Gallery - Real Madrasah Photos) -->
+    <!-- 7. Galeri Kegiatan (Pinned Horizontal Scroll Gallery - Proportional Stage) -->
     <section id="galeri" class="hscroll-section gal-section">
       <div class="hscroll-stage gal-stage">
+        <div class="gal-header max-w-[1220px] w-full mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-[54ch]">
+            <h2 class="section-heading">
+              Galeri Kegiatan
+            </h2>
+            <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color: var(--ink-muted);">
+              Dokumentasi kegiatan belajar, upacara pekanan, prestasi lomba, dan lingkungan MTSS Nurul Ilham.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
+            <span id="galCounter" class="text-[13px] font-bold tabular-nums mr-1" style="color: var(--lime-text);">
+              01 / 05
+            </span>
+            <button
+              type="button"
+              id="galPrev"
+              class="oxford-icon-btn oxford-icon-btn--outline"
+              aria-label="Foto galeri sebelumnya"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="w-4 h-4" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="galNext"
+              class="oxford-icon-btn oxford-icon-btn--solid"
+              aria-label="Foto galeri berikutnya"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="w-4 h-4" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
         <div class="hscroll-viewport">
           <div class="hscroll-track gal-track" id="galTrack">
-            <div class="gal-intro">
-              <h2 class="section-heading">
-                Galeri Kegiatan
-              </h2>
-              <p class="text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-[36ch]" style="color: var(--ink-muted);">
-                Dokumentasi kegiatan belajar, upacara pekanan, prestasi lomba, dan lingkungan MTSS Nurul Ilham.
-              </p>
-              <div class="flex items-center gap-3 pt-1">
-                <span id="galCounter" class="text-[13px] font-bold tabular-nums px-3.5 py-1 rounded-full" style="background-color: var(--lime); color: var(--lime-ink);">
-                  01 / 05
-                </span>
-                <span class="text-[13px] font-semibold" style="color: var(--ink-muted);">Gulir ke bawah &rarr;</span>
-              </div>
-            </div>
-
             <figure class="shot shot-portrait">
               <div class="shot-frame"><img src="assets/prestasi-omi.jpg" alt="Siswa dan pembina MTSS Nurul Ilham di Olimpiade Madrasah Indonesia" loading="eager" class="object-[center_20%]" /></div>
               <figcaption>
@@ -560,7 +581,7 @@
           </div>
         </div>
 
-        <div class="max-w-[1220px] w-full mx-auto px-5 sm:px-8 pt-4 relative z-[1]">
+        <div class="max-w-[1220px] w-full mx-auto px-5 sm:px-8 relative z-[1]">
           <div class="hscroll-bar" aria-hidden="true">
             <span id="galProgressFill" class="hscroll-bar__fill"></span>
           </div>
@@ -1075,8 +1096,8 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 
   <!-- App Data, Motion & Logic -->
-  <script src="js/data.js?v=20261230f"></script>
-  <script src="js/motion.js?v=20261230f"></script>
-  <script src="js/app.js?v=20261230f"></script>
+  <script src="js/data.js?v=20261230g"></script>
+  <script src="js/motion.js?v=20261230g"></script>
+  <script src="js/app.js?v=20261230g"></script>
 </body>
 </html>
