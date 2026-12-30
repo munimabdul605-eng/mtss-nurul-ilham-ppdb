@@ -155,11 +155,10 @@
     const heroStage = document.querySelector('.school-hero-stage');
     if (heroStage) {
       gsap.from(heroStage, {
-        y: 20,
         opacity: 0,
-        duration: 0.9,
-        ease: 'expo.out',
-        clearProps: 'transform,opacity'
+        duration: 0.7,
+        ease: 'power2.out',
+        clearProps: 'opacity'
       });
     }
 
@@ -168,9 +167,9 @@
     if (heroImg && heroMedia) {
       gsap.fromTo(
         heroImg,
-        { scale: 1.03, yPercent: -1.5 },
+        { scale: 1.05, yPercent: -1.5 },
         {
-          scale: 1.08,
+          scale: 1.1,
           yPercent: 2.5,
           ease: 'none',
           scrollTrigger: {
@@ -367,16 +366,94 @@
       return tl;
     }
 
-    setupHorizontalSection({
-      sectionId: 'program',
-      trackId: 'programTrack',
-      fillId: 'programProgressFill',
-      counterId: 'programCounter',
-      prevId: 'programPrev',
-      nextId: 'programNext',
-      itemSelector: '.program-slide',
-      imgSelector: '.program-slide img'
-    });
+    function setupProgramStackingCards() {
+      const sec = document.getElementById('program');
+      const track = document.getElementById('programTrack');
+      if (!sec || !track) return;
+
+      const items = Array.from(track.querySelectorAll('.prog-stack-item'));
+      const count = items.length;
+      if (!count) return;
+
+      const fill = document.getElementById('programProgressFill');
+      const counter = document.getElementById('programCounter');
+      const prevBtn = document.getElementById('programPrev');
+      const nextBtn = document.getElementById('programNext');
+      let activeIdx = 0;
+
+      const getStickyTop = (el, fallback) => parseFloat(getComputedStyle(el).top) || fallback;
+
+      // Immune to sticky displacement: compute natural document Y from track top + stacked heights
+      const getCardScrollY = (idx) => {
+        const trackTop = track.getBoundingClientRect().top + window.scrollY;
+        const gap = parseFloat(getComputedStyle(track).rowGap) || 0;
+        let y = trackTop;
+        for (let k = 0; k < idx; k++) y += items[k].offsetHeight + gap;
+        return Math.max(0, Math.round(y - getStickyTop(items[idx], 90) + 2));
+      };
+
+      const updateNav = (progress) => {
+        const clamped = Math.max(0, Math.min(1, progress));
+        const idx = count > 1 ? Math.min(count - 1, Math.round(clamped * (count - 1))) : 0;
+        activeIdx = idx;
+        if (counter) {
+          counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+        }
+        if (fill) gsap.set(fill, { scaleX: clamped });
+        if (prevBtn) {
+          const disabled = idx === 0;
+          prevBtn.disabled = disabled;
+          prevBtn.classList.toggle('opacity-35', disabled);
+        }
+        if (nextBtn) {
+          const disabled = idx >= count - 1;
+          nextBtn.disabled = disabled;
+          nextBtn.classList.toggle('opacity-35', disabled);
+        }
+      };
+
+      const lastItem = items[count - 1];
+      const getEndPos = () => `top ${getStickyTop(lastItem, 190)}px`;
+
+      items.forEach((item, i) => {
+        if (i >= count - 1) return;
+        const card = item.querySelector('.prog-stack-card');
+        const dim = item.querySelector('.prog-stack-dim');
+        const depth = count - 1 - i;
+        const targetScale = 1 - depth * 0.04;
+        const triggerOpts = {
+          trigger: items[i + 1],
+          start: 'top 86%',
+          endTrigger: lastItem,
+          end: getEndPos,
+          scrub: true,
+          invalidateOnRefresh: true
+        };
+
+        if (card) {
+          gsap.fromTo(card, { scale: 1 }, { scale: targetScale, ease: 'none', scrollTrigger: triggerOpts });
+        }
+        if (dim) {
+          gsap.fromTo(dim, { opacity: 0 }, { opacity: depth * 0.08, ease: 'none', scrollTrigger: triggerOpts });
+        }
+      });
+
+      ScrollTrigger.create({
+        trigger: track,
+        start: () => `top ${getStickyTop(items[0], 90)}px`,
+        endTrigger: lastItem,
+        end: getEndPos,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => updateNav(self.progress),
+        onRefresh: (self) => updateNav(self.progress)
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => scrollToTarget(getCardScrollY(Math.max(0, activeIdx - 1)), 0, 0.85));
+      if (nextBtn) nextBtn.addEventListener('click', () => scrollToTarget(getCardScrollY(Math.min(count - 1, activeIdx + 1)), 0, 0.85));
+      updateNav(0);
+    }
+
+    setupProgramStackingCards();
 
     setupHorizontalSection({
       sectionId: 'galeri',

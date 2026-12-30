@@ -60,7 +60,7 @@
   </script>
 
   <!-- Custom Botanical Mint-Lime Styles & Dual Mode Tokens -->
-  <link rel="stylesheet" href="css/styles.css?v=20261230c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230e" />
 </head>
 <body class="font-sans antialiased">
   <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
@@ -201,27 +201,44 @@
   </aside>
 
   <main id="main-content">
-    <!-- 2. Mint Botanical Hero with Organic Wave Backdrop, Floating Card Photo & 3-Col Metrics -->
+    <!-- 2. Full-Bleed Top Hero Photo with Bottom Gradient + Editorial Copy & 3-Col Metrics -->
     <section id="beranda" class="mint-hero">
       <svg class="mint-hero-waves" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-80,140 C190,40 310,330 620,250 C920,175 1040,-40 1510,95 L1510,410 C1220,525 1020,295 720,390 C430,480 210,645 -80,520 Z" />
         <path d="M1080,470 C1260,410 1410,480 1520,590 L1520,760 L820,760 C920,620 970,510 1080,470 Z" opacity="0.55" />
       </svg>
 
-      <div class="max-w-[1220px] mx-auto px-5 sm:px-8 relative z-[1]">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-8 sm:pb-12">
-          <div id="heroContent" class="lg:col-span-6">
+      <!-- Full-Bleed Top Canvas Photo Flush to Top Edge -->
+      <div class="school-hero-stage">
+        <div class="school-hero-media">
+          <img
+            id="heroImage"
+            src="assets/gedung-nurul-ilham.jpg"
+            alt="Gedung Utama MTSS Nurul Ilham, Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung"
+            width="1400"
+            height="1048"
+            fetchpriority="high"
+            decoding="async"
+            class="school-hero-img"
+          />
+        </div>
+      </div>
+
+      <!-- Hero Copy & Accreditation Controls Placed in Bottom Gradient Zone -->
+      <div class="hero-content-band max-w-[1220px] mx-auto px-5 sm:px-8 relative z-[2]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-end pb-8 sm:pb-10">
+          <div id="heroContent" class="lg:col-span-7">
             <h1 class="school-hero-title">
               <span id="heroLine1">MTSS Nurul Ilham</span>
             </h1>
-            <p id="heroLine2" class="text-[17px] sm:text-[21px] font-bold mt-3 leading-snug" style="color: var(--lime-text);">
+            <p id="heroLine2" class="text-[17px] sm:text-[21px] font-bold mt-2.5 leading-snug" style="color: var(--lime-text);">
               Madrasah Tsanawiyah di Cikancung, Kab. Bandung.
             </p>
-            <p id="heroSummary" class="text-[15px] sm:text-[16px] leading-[1.68] mt-4 max-w-[46ch]" style="color: var(--ink-muted);">
+            <p id="heroSummary" class="text-[15px] sm:text-[16px] leading-[1.68] mt-3.5 max-w-[52ch]" style="color: var(--ink-muted);">
               Di bawah naungan Yayasan Bakti Bintang Raya, kami mendidik siswa melalui pelajaran umum, pembiasaan ibadah, dan pembinaan sikap sehari-hari.
             </p>
 
-            <div class="mt-7 flex flex-wrap items-center gap-4">
+            <div class="mt-6 flex flex-wrap items-center gap-4">
               <a href="#spmb" class="pill-btn pill-btn--dark pill-btn--lg">
                 <span>Daftar SPMB 2026/2027</span>
                 <span class="pill-btn__icon" aria-hidden="true">
@@ -236,57 +253,24 @@
             </div>
           </div>
 
-          <div class="lg:col-span-6 school-hero-stage">
-            <div class="relative">
-              <div class="school-hero-media">
-                <img
-                  id="heroImage"
-                  src="assets/gedung-nurul-ilham.jpg"
-                  alt="Gedung Utama MTSS Nurul Ilham, Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung"
-                  width="1400"
-                  height="1048"
-                  fetchpriority="high"
-                  decoding="async"
-                  class="school-hero-img"
-                />
-              </div>
-
-              <!-- Top-Left Floating Status Card -->
-              <div class="hero-float-card">
-                <div class="flex items-center justify-between gap-2.5">
-                  <span class="text-[11.5px] font-semibold" style="color: var(--ink-muted);">Terdaftar Resmi</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums" style="background-color: var(--lime); color: var(--lime-ink);">
-                    NPSN 70009196
-                  </span>
-                </div>
-                <p class="text-[18px] sm:text-[20px] font-extrabold tracking-[-0.02em] mt-1" style="color: var(--ink);">
-                  Akreditasi B
-                </p>
-              </div>
-
-              <!-- Bottom-Right Floating Pill Badge -->
-              <div class="hero-float-pill">
-                <span class="w-6 h-6 rounded-full inline-flex items-center justify-center shrink-0" style="background-color: var(--lime-soft); color: var(--lime-text);" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5">
-                    <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" />
-                    <path d="M9.5 12.2l1.8 1.8 3.7-4" />
-                  </svg>
-                </span>
-                <span class="text-[12px] font-semibold whitespace-nowrap" style="color: var(--ink);">
-                  Yayasan Bakti Bintang Raya
-                </span>
-              </div>
+          <!-- Official Accreditation Metadata & Photo Switcher -->
+          <div class="lg:col-span-5 flex flex-col lg:items-end gap-4">
+            <div class="hero-meta-strip px-4 py-2.5">
+              <span class="text-[12.5px] font-extrabold tracking-[-0.01em]" style="color: var(--ink);">Akreditasi B</span>
+              <span class="opacity-35" aria-hidden="true">&middot;</span>
+              <span class="text-[12px] font-bold tabular-nums" style="color: var(--lime-text);">NPSN 70009196</span>
+              <span class="opacity-35" aria-hidden="true">&middot;</span>
+              <span class="text-[12px] font-semibold" style="color: var(--ink-muted);">Yayasan Bakti Bintang Raya</span>
             </div>
 
-            <!-- Photo Caption & Directional Switcher -->
-            <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[13px]">
+            <div class="hero-switcher-bar w-full flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end justify-between gap-3 pt-4">
+              <div class="flex flex-wrap lg:justify-end items-baseline gap-x-2 gap-y-1 text-[13px] lg:text-right">
                 <span id="heroTag" class="font-bold" style="color: var(--lime-text);">Gedung Utama</span>
                 <span style="color: var(--border-strong);" aria-hidden="true">/</span>
                 <span id="heroCaption" style="color: var(--ink-muted);">MTSS Nurul Ilham, Desa Mandalasari, Kec. Cikancung, Kab. Bandung</span>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+              <div class="flex items-center gap-2 shrink-0 self-end">
                 <span id="heroSlideCounter" class="text-[12.5px] font-bold tabular-nums mr-1" style="color: var(--ink);">01 / 03</span>
                 <button
                   type="button"
@@ -472,15 +456,15 @@
       </div>
     </section>
 
-    <!-- 6. Ekstrakurikuler (Pinned Vertical-to-Horizontal Scroll with Cohesive Non-Gallery Assets) -->
-    <section id="program" class="hscroll-section prog-section">
-      <div class="hscroll-stage prog-stage">
-        <div class="max-w-[1220px] w-full mx-auto px-5 sm:px-8 pb-5 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <!-- 6. Ekstrakurikuler (Sticky Stacking Cards Scroll Deck) -->
+    <section id="program" class="prog-stack-section px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+      <div class="max-w-[1060px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 sm:pb-8">
           <div class="max-w-[54ch]">
             <h2 class="section-heading">
               Ekstrakurikuler
             </h2>
-            <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color: var(--ink-muted);">
+            <p class="mt-2 text-[14.5px] sm:text-[15.5px] leading-relaxed" style="color: var(--ink-muted);">
               Empat bidang kegiatan terjadwal untuk melatih kedisiplinan, keterampilan, dan minat siswa.
             </p>
           </div>
@@ -511,15 +495,13 @@
           </div>
         </div>
 
-        <div class="hscroll-viewport">
-          <div id="programTrack" class="hscroll-track prog-track"></div>
-        </div>
-
-        <div class="max-w-[1220px] w-full mx-auto px-5 sm:px-8 pt-4">
+        <div class="pb-7 sm:pb-9">
           <div class="hscroll-bar" aria-hidden="true">
             <span id="programProgressFill" class="hscroll-bar__fill"></span>
           </div>
         </div>
+
+        <div id="programTrack" class="prog-stack-list"></div>
       </div>
     </section>
 
@@ -1096,8 +1078,8 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 
   <!-- App Data, Motion & Logic -->
-  <script src="js/data.js"></script>
-  <script src="js/motion.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261230e"></script>
+  <script src="js/motion.js?v=20261230e"></script>
+  <script src="js/app.js?v=20261230e"></script>
 </body>
 </html>

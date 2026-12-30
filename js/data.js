@@ -107,21 +107,21 @@ window.SITE_CONFIG = {
   heroSlides: [
     {
       image: 'assets/gedung-nurul-ilham.jpg',
-      objectPosition: 'center 40%',
+      objectPosition: 'center 46%',
       tag: 'Gedung Utama',
       caption: 'MTSS Nurul Ilham, Desa Mandalasari, Kec. Cikancung, Kab. Bandung',
       alt: 'Gedung Utama MTSS Nurul Ilham, Yayasan Bakti Bintang Raya, Cikancung, Kab. Bandung'
     },
     {
       image: 'assets/kebersamaan-santri.jpg',
-      objectPosition: 'center 55%',
+      objectPosition: 'center 45%',
       tag: 'Foto Bersama',
       caption: 'Pimpinan, dewan guru, dan siswa di halaman MTSS Nurul Ilham',
       alt: 'Pimpinan, dewan guru, dan siswa di halaman depan gedung MTSS Nurul Ilham'
     },
     {
       image: 'assets/wisuda-siswa.jpg',
-      objectPosition: 'center 48%',
+      objectPosition: 'center 38%',
       tag: 'Wisuda Kelas IX',
       caption: 'Pelepasan lulusan MTSS Nurul Ilham',
       alt: 'Wisuda dan pelepasan siswa MTSS Nurul Ilham'

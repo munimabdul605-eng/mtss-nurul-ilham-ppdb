@@ -212,38 +212,46 @@
 
     const programTrack = $('#programTrack');
     if (programTrack) {
+      const totalPrograms = String(cfg.programs.length).padStart(2, '0');
       programTrack.innerHTML = cfg.programs
         .map(
-          (prog) => `
-          <article class="program-slide program-card group rounded-[22px] p-5 sm:p-6 hairline-all theme-surface flex flex-col" style="background-color: var(--surface-card); box-shadow: var(--shadow-soft);">
-            <div class="relative aspect-[4/3] max-h-[36svh] rounded-[16px] overflow-hidden hairline-all" style="background-color: var(--surface-muted);">
-              <img
-                src="${escapeHtml(prog.image)}"
-                alt="${escapeHtml(prog.alt)}"
-                loading="eager"
-                style="object-position: ${escapeHtml(prog.objectPosition || 'center center')};"
-                class="mono-photo w-full h-full object-cover"
-              />
-            </div>
-            <div class="pt-4 flex flex-col flex-1">
-              <div class="flex items-baseline justify-between gap-4 pb-2.5 hairline-b">
-                <h3 class="text-lg sm:text-xl font-bold tracking-[-0.02em]" style="color: var(--ink);">
-                  ${escapeHtml(prog.title)}
-                </h3>
-                <span class="text-xs sm:text-sm font-bold tabular-nums" style="color: var(--lime-text);">
-                  ${escapeHtml(prog.number)}
-                </span>
+          (prog, idx) => `
+          <div class="program-slide prog-stack-item" style="--stack-index: ${idx};" data-stack-index="${idx}">
+            <article class="prog-stack-card prog-stack-card--${idx + 1} theme-surface">
+              <div class="prog-stack-dim" aria-hidden="true"></div>
+              <div class="prog-stack-head px-5 sm:px-6 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="prog-stack-num tabular-nums">${escapeHtml(prog.number)} / ${totalPrograms}</span>
+                  <span class="prog-stack-head-title truncate">${escapeHtml(prog.title)}</span>
+                </div>
+                <span class="prog-stack-cat shrink-0">${escapeHtml(prog.category)}</span>
               </div>
-              <p class="text-[14px] leading-relaxed mt-3" style="color: var(--ink-muted);">
-                ${escapeHtml(prog.description)}
-              </p>
-              <div class="mt-auto pt-4">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold" style="background-color: var(--lime-soft); color: var(--lime-text);">
-                  ${escapeHtml(prog.meta)}
-                </span>
+              <div class="prog-stack-body p-5 sm:p-6 lg:p-7">
+                <div class="prog-stack-media">
+                  <img
+                    src="${escapeHtml(prog.image)}"
+                    alt="${escapeHtml(prog.alt)}"
+                    loading="eager"
+                    style="object-position: ${escapeHtml(prog.objectPosition || 'center center')};"
+                    class="mono-photo w-full h-full object-cover"
+                  />
+                </div>
+                <div class="prog-stack-copy">
+                  <h3 class="prog-stack-title">
+                    ${escapeHtml(prog.title)}
+                  </h3>
+                  <p class="prog-stack-desc">
+                    ${escapeHtml(prog.description)}
+                  </p>
+                  <div class="mt-auto pt-4">
+                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold" style="background-color: var(--lime-soft); color: var(--lime-text);">
+                      ${escapeHtml(prog.meta)}
+                    </span>
+                  </div>
+                </div>
               </div>
-            </div>
-          </article>`
+            </article>
+          </div>`
         )
         .join('');
     }
@@ -430,93 +438,43 @@
     const counter = $('#programCounter');
     if (!track || !prevBtn || !nextBtn) return;
 
-    const slides = $$('.program-slide', track);
+    const items = $$('.prog-stack-item', track);
+    const total = items.length;
+    if (!total) return;
     let currentIndex = 0;
 
-    function getVisibleCount() {
-      if (window.innerWidth >= 1024) return 3;
-      if (window.innerWidth >= 640) return 2;
-      return 1;
-    }
-
-    function getMaxIndex() {
-      return Math.max(0, slides.length - getVisibleCount());
-    }
-
-    function updateCarousel() {
-      const maxIndex = getMaxIndex();
-      currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
-
-      const firstSlide = slides[0];
-      const gap = 24;
-      const stepWidth = firstSlide ? firstSlide.getBoundingClientRect().width + gap : 0;
-      const offset = currentIndex * stepWidth;
-
-      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
-
-      prevBtn.disabled = currentIndex === 0;
-      nextBtn.disabled = currentIndex >= maxIndex;
-      prevBtn.classList.toggle('opacity-35', currentIndex === 0);
-      nextBtn.classList.toggle('opacity-35', currentIndex >= maxIndex);
-      prevBtn.classList.toggle('cursor-not-allowed', currentIndex === 0);
-      nextBtn.classList.toggle('cursor-not-allowed', currentIndex >= maxIndex);
-
+    function updateNav(idx) {
+      currentIndex = Math.max(0, Math.min(idx, total - 1));
       if (counter) {
-        const end = Math.min(slides.length, currentIndex + getVisibleCount());
-        counter.textContent = `${String(currentIndex + 1).padStart(2, '0')}–${String(end).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        counter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
       }
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex >= total - 1;
+      prevBtn.classList.toggle('opacity-35', currentIndex === 0);
+      nextBtn.classList.toggle('opacity-35', currentIndex >= total - 1);
+      prevBtn.classList.toggle('cursor-not-allowed', currentIndex === 0);
+      nextBtn.classList.toggle('cursor-not-allowed', currentIndex >= total - 1);
+    }
+
+    function jumpTo(idx) {
+      updateNav(idx);
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const gap = parseFloat(getComputedStyle(track).rowGap) || 0;
+      let y = trackTop;
+      for (let k = 0; k < currentIndex; k++) y += items[k].offsetHeight + gap;
+      const stickyTop = parseFloat(getComputedStyle(items[currentIndex]).top) || 88;
+      window.scrollTo({ top: Math.max(0, Math.round(y - stickyTop + 2)), behavior: 'smooth' });
     }
 
     prevBtn.addEventListener('click', () => {
-      if (currentIndex > 0) {
-        currentIndex -= 1;
-        updateCarousel();
-      }
+      if (currentIndex > 0) jumpTo(currentIndex - 1);
     });
 
     nextBtn.addEventListener('click', () => {
-      if (currentIndex < getMaxIndex()) {
-        currentIndex += 1;
-        updateCarousel();
-      }
+      if (currentIndex < total - 1) jumpTo(currentIndex + 1);
     });
 
-    let touchStartX = 0;
-    let touchDeltaX = 0;
-    track.addEventListener(
-      'touchstart',
-      (e) => {
-        touchStartX = e.touches[0].clientX;
-        touchDeltaX = 0;
-      },
-      { passive: true }
-    );
-    track.addEventListener(
-      'touchmove',
-      (e) => {
-        touchDeltaX = e.touches[0].clientX - touchStartX;
-      },
-      { passive: true }
-    );
-    track.addEventListener('touchend', () => {
-      if (Math.abs(touchDeltaX) > 48) {
-        if (touchDeltaX < 0 && currentIndex < getMaxIndex()) {
-          currentIndex += 1;
-          updateCarousel();
-        } else if (touchDeltaX > 0 && currentIndex > 0) {
-          currentIndex -= 1;
-          updateCarousel();
-        }
-      }
-    });
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(updateCarousel, 120);
-    });
-
-    updateCarousel();
+    updateNav(0);
   }
 
   /* ------------------------------------------------------------------
