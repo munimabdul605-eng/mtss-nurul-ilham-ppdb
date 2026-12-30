@@ -183,27 +183,8 @@
     }
 
     // --------------------------------------------------------------
-    // 2. TRUST STRIP, GENERAL REVEALS & IMAGE PARALLAX
+    // 2. GENERAL REVEALS & IMAGE PARALLAX
     // --------------------------------------------------------------
-    const kpiItems = Array.from(document.querySelectorAll('.kpi-item'));
-    if (kpiItems.length) {
-      const belowKpi = kpiItems.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.94);
-      if (belowKpi.length) {
-        gsap.set(belowKpi, { autoAlpha: 0, y: 20, scale: 0.96 });
-        onEnter(belowKpi, (els) => {
-          gsap.to(els, {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.55,
-            stagger: 0.05,
-            ease: 'expo.out',
-            clearProps: 'transform'
-          });
-        });
-      }
-    }
-
     const revealEls = Array.from(document.querySelectorAll('[data-reveal]')).filter(
       (el) => el.getBoundingClientRect().top > window.innerHeight * 0.96
     );

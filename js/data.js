@@ -280,12 +280,6 @@ window.SITE_CONFIG = {
     ]
   },
 
-  stats: [
-    { category: 'Penerimaan', value: 'SD & MI', label: 'Terbuka bagi lulusan SD umum dan MI', tabular: false },
-    { category: 'Ekstrakurikuler', value: '4 Bidang', label: 'Tahfidz, Kaligrafi, Pramuka & Hadroh', tabular: false },
-    { category: 'Sekretariat', value: '07.00-11.50', label: 'Jam layanan informasi harian (WIB)', tabular: true }
-  ],
-
   programs: [
     {
       id: 'tahfidz',

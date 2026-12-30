@@ -187,23 +187,6 @@
       aboutParagraph.dataset.rawText = cfg.identity.aboutParagraph;
     }
 
-    const statsGrid = $('#statsGrid');
-    if (statsGrid) {
-      statsGrid.innerHTML = cfg.stats
-        .map(
-          (item) => `
-          <div class="kpi-item hero-metric-item">
-            <p class="hero-metric-val ${item.tabular ? 'tabular-nums' : ''}">
-              ${escapeHtml(item.value)}
-            </p>
-            <p class="hero-metric-desc">
-              ${escapeHtml(item.label)}
-            </p>
-          </div>`
-        )
-        .join('');
-    }
-
     const showcaseBannerImg = $('#showcaseBannerImg');
     if (showcaseBannerImg && cfg.media.showcaseBanner) {
       showcaseBannerImg.src = cfg.media.showcaseBanner;

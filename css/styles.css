@@ -493,56 +493,6 @@ html[data-theme="dark"] .hero-meta-strip {
   padding-inline: 0.25rem;
 }
 
-.hero-metrics {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(12, 18, 11, 0.1);
-}
-
-html[data-theme="dark"] .hero-metrics {
-  border-top-color: rgba(243, 248, 241, 0.12);
-}
-
-@media (min-width: 640px) {
-  .hero-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-}
-
-.hero-metric-item {
-  text-align: center;
-  padding: 0.35rem 1rem;
-}
-
-@media (min-width: 640px) {
-  .hero-metric-item + .hero-metric-item {
-    border-inline-start: 1px solid rgba(12, 18, 11, 0.14);
-  }
-
-  html[data-theme="dark"] .hero-metric-item + .hero-metric-item {
-    border-inline-start-color: rgba(243, 248, 241, 0.14);
-  }
-}
-
-.hero-metric-val {
-  font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  color: var(--ink);
-}
-
-.hero-metric-desc {
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--ink-muted);
-  margin-top: 0.35rem;
-}
-
 /* ==========================================================================
    Rounded Showcase Photo Banner + 3 Floating White Cards (#keunggulan)
    ========================================================================== */
@@ -1672,7 +1622,6 @@ html.motion-fallback [data-light],
 html.motion-fallback [data-reveal],
 html.motion-fallback .showcase-float-card,
 html.motion-fallback .hscroll-track,
-html.motion-fallback .kpi-item,
 html.motion-fallback .ripple-slab-media,
 html.motion-fallback .contact-diagonal,
 html.motion-fallback .footer-wordmark {
