@@ -1186,66 +1186,6 @@ html.motion-fallback .step-circle {
   transform: scale(1.04);
 }
 
-/* Segmented Pill Toggle Switch */
-.tab-btn {
-  position: relative;
-  border: 1.5px solid transparent;
-}
-
-.tab-btn[aria-selected="true"] {
-  background-color: var(--primary-bg);
-  color: var(--primary-ink);
-  border-color: var(--primary-bg);
-}
-
-.tab-btn[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 5px;
-  width: 22px;
-  margin-inline: auto;
-  border-block-end: 2px solid currentColor;
-  border-radius: 9999px;
-  opacity: 0.75;
-}
-
-.tab-btn[aria-selected="false"] {
-  color: var(--ink-muted);
-}
-
-.tab-btn[aria-selected="false"]:hover {
-  color: var(--ink);
-  background-color: var(--surface-muted);
-}
-
-.tab-btn:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-html.supports-until-found [data-tab-panel][hidden="until-found"] {
-  display: block;
-  content-visibility: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-tab-panel].is-tab-entering {
-    animation: spmbPanelIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-}
-
-@keyframes spmbPanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Native Multi-Step SPMB Form (Connected Directly to Google Forms) */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;

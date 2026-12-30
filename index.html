@@ -60,7 +60,7 @@
   </script>
 
   <!-- Custom Botanical Mint-Lime Styles & Dual Mode Tokens -->
-  <link rel="stylesheet" href="css/styles.css?v=20261230l" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230m" />
 </head>
 <body class="font-sans antialiased">
   <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
@@ -295,6 +295,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -646,54 +647,47 @@
       </div>
     </section>
 
-    <!-- 9. Layanan SPMB 2026/2027 (Skema Toggle 2 Halaman: Syarat & Jadwal terlebih dahulu, lalu Formulir SPMB) -->
+    <!-- 9. Layanan SPMB 2026/2027 (Urutan Vertikal: Jadwal & Syarat terlebih dahulu, lalu Formulir SPMB) -->
     <section id="spmb" class="py-14 sm:py-16 lg:py-20" style="background-color: var(--surface);">
       <div class="max-w-[1220px] mx-auto px-5 sm:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
-          <div>
-            <h2 class="section-heading">
-              Layanan SPMB 2026/2027
-            </h2>
-            <p class="mt-3 text-[15px] leading-relaxed max-w-[56ch]" style="color: var(--ink-muted);">
-              Periksa syarat berkas serta jadwal pendaftaran terlebih dahulu, lalu beralih ke Formulir SPMB untuk mengisi data pendaftaran daring.
-            </p>
-          </div>
-
-          <!-- 2 Symmetrical Pill Toggle Switch -->
-          <div
-            role="tablist"
-            aria-label="Toggle halaman syarat jadwal dan formulir SPMB"
-            class="spmb-toggle-bar grid grid-cols-2 w-full sm:inline-flex sm:w-auto p-2 rounded-full hairline-all self-stretch md:self-auto theme-surface gap-1.5"
-            style="background-color: var(--surface-card); box-shadow: var(--shadow-pill);"
-          >
-            <button
-              type="button"
-              id="tab-jadwal"
-              role="tab"
-              aria-selected="true"
-              tabindex="0"
-              data-tab-target="jadwal"
-              class="tab-btn min-h-11 px-3.5 sm:px-6 rounded-full text-[13px] sm:text-[14px] font-bold whitespace-nowrap text-center cursor-pointer transition-colors"
-            >
-              Syarat &amp; Jadwal
-            </button>
-            <button
-              type="button"
-              id="tab-formulir"
-              role="tab"
-              aria-selected="false"
-              tabindex="-1"
-              data-tab-target="formulir"
-              class="tab-btn min-h-11 px-3.5 sm:px-6 rounded-full text-[13px] sm:text-[14px] font-bold whitespace-nowrap text-center cursor-pointer transition-colors"
-            >
-              Formulir SPMB
-            </button>
-          </div>
+        <div class="pb-8">
+          <h2 class="section-heading">
+            Layanan SPMB 2026/2027
+          </h2>
+          <p class="mt-3 text-[15px] leading-relaxed max-w-[58ch]" style="color: var(--ink-muted);">
+            Periksa jadwal serta syarat berkas terlebih dahulu, lalu lengkapi formulir pendaftaran daring di bawahnya.
+          </p>
         </div>
 
-        <!-- Halaman 1: Syarat Berkas & Jadwal SPMB (Aktif Awal) -->
-        <div id="panel-jadwal" data-tab-panel="jadwal" role="tabpanel" aria-labelledby="tab-jadwal">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div class="space-y-8 sm:space-y-10">
+          <!-- Bagian 1: Jadwal SPMB & Syarat Berkas -->
+          <div id="jadwal-syarat" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <div class="lg:col-span-7 rounded-[24px] p-6 sm:p-9 hairline-all theme-surface" style="background-color: var(--surface-card); box-shadow: var(--shadow-soft);">
+              <div class="flex items-baseline justify-between gap-4 pb-5 hairline-b">
+                <h3 class="text-xl font-bold tracking-[-0.02em]" style="color: var(--ink);">
+                  Jadwal SPMB 2026/2027
+                </h3>
+                <span class="text-xs font-bold tabular-nums px-3 py-1 rounded-full" style="background-color: var(--lime-soft); color: var(--lime-text);">TA 2026/2027</span>
+              </div>
+              <div id="scheduleList" class="mt-1"></div>
+              <div class="mt-6 pt-5 hairline-t flex flex-wrap items-center justify-between gap-4">
+                <p class="text-sm" style="color: var(--ink-muted);">
+                  Tanggal tiap gelombang dikonfirmasi langsung oleh sekretariat.
+                </p>
+                <a
+                  href="#formulir-spmb"
+                  class="pill-btn pill-btn--dark pill-btn--sm min-h-11"
+                >
+                  <span>Isi Formulir SPMB</span>
+                  <span class="pill-btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="w-3.5 h-3.5">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
             <div class="lg:col-span-5 rounded-[24px] p-6 sm:p-9 hairline-all theme-surface" style="background-color: var(--surface-card); box-shadow: var(--shadow-soft);">
               <div class="flex items-baseline justify-between gap-4 pb-4">
                 <h3 class="text-xl font-bold tracking-[-0.02em]" style="color: var(--ink);">
@@ -708,38 +702,10 @@
               </div>
               <div id="docsChecklist"></div>
             </div>
-
-            <div class="lg:col-span-7 rounded-[24px] p-6 sm:p-9 hairline-all theme-surface" style="background-color: var(--surface-card); box-shadow: var(--shadow-soft);">
-              <div class="flex items-baseline justify-between gap-4 pb-5 hairline-b">
-                <h3 class="text-xl font-bold tracking-[-0.02em]" style="color: var(--ink);">
-                  Jadwal SPMB 2026/2027
-                </h3>
-                <span class="text-xs font-bold tabular-nums px-3 py-1 rounded-full" style="background-color: var(--lime-soft); color: var(--lime-text);">TA 2026/2027</span>
-              </div>
-              <div id="scheduleList" class="mt-1"></div>
-              <div class="mt-6 pt-5 hairline-t flex flex-wrap items-center justify-between gap-4">
-                <p class="text-sm" style="color: var(--ink-muted);">
-                  Tanggal tiap gelombang dikonfirmasi langsung oleh sekretariat.
-                </p>
-                <button
-                  type="button"
-                  data-open-form-tab
-                  class="pill-btn pill-btn--dark pill-btn--sm min-h-11"
-                >
-                  <span>Lanjut ke Formulir SPMB</span>
-                  <span class="pill-btn__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="w-3.5 h-3.5">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </button>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <!-- Halaman 2: Native Multi-Step SPMB Form connected directly to Google Forms -->
-        <div id="panel-formulir" data-tab-panel="formulir" role="tabpanel" aria-labelledby="tab-formulir" hidden="until-found">
+          <!-- Bagian 2: Native Multi-Step SPMB Form connected directly to Google Forms -->
+          <div id="formulir-spmb">
           <div class="rounded-[24px] p-5 sm:p-8 lg:p-10 hairline-all theme-surface" style="background-color: var(--surface-card); box-shadow: var(--shadow-soft);">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 hairline-b">
               <div>
@@ -906,6 +872,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -1069,7 +1036,7 @@
             <p class="font-bold mb-3" style="color: var(--ink);">SPMB 2026/2027</p>
             <ul class="space-y-2">
               <li><a href="#alur" class="footer-link">Alur Pendaftaran</a></li>
-              <li><a href="#spmb" class="footer-link">Syarat &amp; Formulir</a></li>
+              <li><a href="#spmb" class="footer-link">Jadwal, Syarat &amp; Formulir</a></li>
               <li><a href="#faq" class="footer-link">Pertanyaan Umum</a></li>
             </ul>
           </div>
@@ -1110,8 +1077,8 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 
   <!-- App Data, Motion & Logic -->
-  <script src="js/data.js?v=20261230l"></script>
-  <script src="js/motion.js?v=20261230l"></script>
-  <script src="js/app.js?v=20261230l"></script>
+  <script src="js/data.js?v=20261230m"></script>
+  <script src="js/motion.js?v=20261230m"></script>
+  <script src="js/app.js?v=20261230m"></script>
 </body>
 </html>
