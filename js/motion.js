@@ -504,20 +504,20 @@
         };
       };
 
-      const getStart = () => {
+      const getStartPx = () => {
         const bannerDocTop = showcaseBanner.getBoundingClientRect().top + window.scrollY;
-        const ratio = Math.min(0.56, Math.max(0.30, (bannerDocTop - 24) / window.innerHeight));
-        return `top ${Math.round(ratio * 100)}%`;
+        return Math.min(Math.round(window.innerHeight * 0.56), Math.max(120, Math.round(bannerDocTop - 64)));
       };
 
+      const getStart = () => `top ${getStartPx()}px`;
+
       const getEnd = () => {
-        const bannerDocTop = showcaseBanner.getBoundingClientRect().top + window.scrollY;
-        const startRatio = Math.min(0.56, Math.max(0.30, (bannerDocTop - 24) / window.innerHeight));
-        const endRatio = window.innerWidth >= 768 ? 0.10 : 0.12;
-        if ((startRatio - endRatio) * window.innerHeight < 360) {
+        const startPx = getStartPx();
+        const endPx = Math.round(window.innerHeight * (window.innerWidth >= 768 ? 0.10 : 0.12));
+        if (startPx - endPx < 360) {
           return '+=420';
         }
-        return `top ${Math.round(endRatio * 100)}%`;
+        return `top ${endPx}px`;
       };
 
       const deckTl = gsap.timeline({
